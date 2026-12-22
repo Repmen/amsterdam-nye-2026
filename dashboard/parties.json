@@ -89,9 +89,9 @@
   ],
   "id": "shelter-shelter-new-years-special-2026-12-31",
   "audio": {
-   "engine": "minimal-tech-house",
-   "bpm": 127,
-   "vibeLabel": "Minimal & Groovy Tech House",
+   "engine": "groovy-house",
+   "bpm": 125,
+   "vibeLabel": "Amsterdam Club House & Groove",
    "keyOffset": 3,
    "seed": 459,
    "hasLineupAudio": true,
@@ -103,15 +103,15 @@
      "fromLineup": true
     },
     {
-     "artist": "Chris Stussy",
-     "track": "Jus Playin",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2a/81/19/2a811934-325d-8bf9-7b4d-e332c2273ef4/mzaf_8027305475921129637.plus.aac.p.m4a",
+     "artist": "Inner City",
+     "track": "Big Fun",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/42/cf/a842cf99-1cda-37c4-9e88-af44345f424b/mzaf_4940792745567137103.plus.aac.p.m4a",
      "fromLineup": false
     },
     {
-     "artist": "Across Boundaries, CHRIS STASSY & Locklead",
-     "track": "Pumpin'",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/25/9b/f7259b5c-ea46-d478-8655-5e4cc25ea4d6/mzaf_17198063110524613296.plus.aac.p.m4a",
+     "artist": "Dam Swindle",
+     "track": "Thoughts of She",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/61/40/006140a5-11e6-5916-2399-35ebdacf71a8/mzaf_50827974969223120.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -564,9 +564,9 @@
    "hasLineupAudio": true,
    "tracks": [
     {
-     "artist": "Zara Larsson",
-     "track": "Lush Life",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/52/6a/77526a57-f53f-b8ba-bdc7-e74e242c7c55/mzaf_11538198025885549610.plus.aac.p.m4a",
+     "artist": "Heritage Listed & Cinta",
+     "track": "Freak Control",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/25/e7/78/25e77884-67b7-619d-daf7-6c5225dfce57/mzaf_11511632463896240243.plus.aac.p.m4a",
      "fromLineup": true
     },
     {
@@ -827,8 +827,8 @@
   "date": "2026-12-31",
   "time": "22:00–06:59",
   "session": "nye-night",
-  "primary_genre": "Hip-Hop & R&B",
-  "music_tags": "House, Tech House, Soulful House, Eclectic",
+  "primary_genre": "House",
+  "music_tags": "House, Afro House, Eclectic, Urban",
   "ticket_status": "available",
   "price": "€55–€89,50",
   "resale_status": "not-needed",
@@ -843,25 +843,19 @@
   "notes": "Grote clubnacht op het Rembrandtplein met meerdere muziekstijlen (€55 timed entry, €89,50 regular).",
   "tags": [
    "House",
-   "Tech House",
-   "Soulful House",
-   "Eclectic"
+   "Afro House",
+   "Eclectic",
+   "Urban"
   ],
   "id": "escape-nye-2026-2027-2026-12-31",
   "audio": {
-   "engine": "minimal-tech-house",
-   "bpm": 130,
-   "vibeLabel": "Minimal & Groovy Tech House",
+   "engine": "vocal-club-house",
+   "bpm": 127,
+   "vibeLabel": "Uplifting Vocal & Disco House",
    "keyOffset": 4,
    "seed": 153,
    "hasLineupAudio": true,
    "tracks": [
-    {
-     "artist": "Raymundo",
-     "track": "Que Lloro (La Voz US)",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/69/cd/c3/69cdc3a1-b96d-92a8-59df-5c887116f1af/mzaf_16285922824841790697.plus.aac.p.m4a",
-     "fromLineup": true
-    },
     {
      "artist": "Saxy Mr. S & Thomas Hensbroek",
      "track": "Saxolita (Original Mix)",
@@ -869,9 +863,15 @@
      "fromLineup": true
     },
     {
-     "artist": "Locklead",
-     "track": "Moon",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/80/08/c88008eb-5a84-b6df-d7ed-601389424f99/mzaf_3109187058949730362.plus.aac.p.m4a",
+     "artist": "Purple Disco Machine & Sophie and the Giants",
+     "track": "Hypnotized",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/fd/0a/96fd0a00-5b89-3f61-1c45-48bac35e0172/mzaf_2736768415791637413.plus.aac.p.m4a",
+     "fromLineup": false
+    },
+    {
+     "artist": "Disclosure & Sam Smith",
+     "track": "Latch",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/dc/c6/2fdcc6e3-6a46-371f-ba2d-fd12eb65baaf/mzaf_5252130973563685128.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -913,14 +913,8 @@
    "vibeLabel": "90s/00s Throwbacks & Party Hits",
    "keyOffset": 5,
    "seed": 789,
-   "hasLineupAudio": true,
+   "hasLineupAudio": false,
    "tracks": [
-    {
-     "artist": "Silentó",
-     "track": "Watch Me (Whip / Nae Nae)",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/56/48/f85648e9-2f96-e4ae-b5aa-c8ea31e4518c/mzaf_12473198295099682730.plus.aac.p.m4a",
-     "fromLineup": true
-    },
     {
      "artist": "Daft Punk",
      "track": "One More Time",
@@ -931,6 +925,12 @@
      "artist": "OutKast",
      "track": "Hey Ya!",
      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/90/59/7b9059ba-a8f2-2540-5bbb-d63a178bd8ce/mzaf_1797078659976130902.plus.aac.p.m4a",
+     "fromLineup": false
+    },
+    {
+     "artist": "Gala",
+     "track": "Freed from Desire",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/a6/ed/8aa6edd7-c6b8-a99a-d5ee-d092e1460e9d/mzaf_12498017299340318780.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -1026,9 +1026,9 @@
   ],
   "id": "the-other-side-happy-feelings-nye-amsterdam-the-other-side-w-mr-belt-wezol-more-",
   "audio": {
-   "engine": "minimal-tech-house",
-   "bpm": 127,
-   "vibeLabel": "Minimal & Groovy Tech House",
+   "engine": "vocal-club-house",
+   "bpm": 124,
+   "vibeLabel": "Uplifting Vocal & Disco House",
    "keyOffset": 5,
    "seed": 578,
    "hasLineupAudio": true,
@@ -1040,15 +1040,15 @@
      "fromLineup": true
     },
     {
-     "artist": "Chris Stussy",
-     "track": "Deep Gems",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f9/bc/27/f9bc27a7-5c9f-e33a-0c3f-909487df4693/mzaf_10631901697962648724.plus.aac.p.m4a",
+     "artist": "Claptone",
+     "track": "Heartbeat (feat. Nathan Nicholson)",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/f2/87/0cf2877b-0a5e-0434-b325-fb6098f69736/mzaf_13762304477896723577.plus.aac.p.m4a",
      "fromLineup": false
     },
     {
-     "artist": "Locklead",
-     "track": "Moon",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/80/08/c88008eb-5a84-b6df-d7ed-601389424f99/mzaf_3109187058949730362.plus.aac.p.m4a",
+     "artist": "Purple Disco Machine & Sophie and the Giants",
+     "track": "Hypnotized",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/fd/0a/96fd0a00-5b89-3f61-1c45-48bac35e0172/mzaf_2736768415791637413.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -1085,9 +1085,9 @@
   ],
   "id": "pllek-new-year-s-eve-inner-city-dj-set-2026-12-31",
   "audio": {
-   "engine": "melodic-house",
-   "bpm": 122,
-   "vibeLabel": "Melodic House & Deep Progressive",
+   "engine": "groovy-house",
+   "bpm": 125,
+   "vibeLabel": "Amsterdam Club House & Groove",
    "keyOffset": 5,
    "seed": 754,
    "hasLineupAudio": true,
@@ -1099,15 +1099,15 @@
      "fromLineup": true
     },
     {
-     "artist": "Eelke Kleijn, Arjuna Schiks, Olivier Weiter & Miss Melera",
-     "track": "BEFORE.NOW.AFTER (Edit)",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f4/58/68/f458689e-2c2b-e54d-62d9-eb60c86d46dc/mzaf_16947824248051735611.plus.aac.p.m4a",
+     "artist": "Young Marco",
+     "track": "Biology Theme",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/d3/47/e3/d347e3ae-ece6-89b7-abf5-3bb3ecd3c960/mzaf_7594306284212930292.plus.aac.p.m4a",
      "fromLineup": false
     },
     {
-     "artist": "Rose Ringed",
-     "track": "Vestal Virgins",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/92/2d/63922dd3-e9c1-4f0e-a17a-cf36d2026338/mzaf_7627876073947298908.plus.aac.p.m4a",
+     "artist": "Hunee",
+     "track": "Crossroads",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/8f/b0/54/8fb0540c-f3d1-62ec-07ab-8fe556b38915/mzaf_12638550772698657568.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -1157,9 +1157,9 @@
      "fromLineup": false
     },
     {
-     "artist": "Mr. Belt & Wezol & Ruze",
-     "track": "Ain't Nobody",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/75/7f/16757f56-51fd-0249-09d3-8569d3081364/mzaf_2572347483880192853.plus.aac.p.m4a",
+     "artist": "Mr. Belt & Wezol",
+     "track": "It's Not Right (But It's Ok)",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/3c/9d/b13c9d7b-e4ae-e9ba-84ad-bd5f8e006154/mzaf_6222274154199542979.plus.aac.p.m4a",
      "fromLineup": false
     },
     {
@@ -1445,15 +1445,15 @@
    "hasLineupAudio": true,
    "tracks": [
     {
-     "artist": "Glass Animals",
-     "track": "Heat Waves",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/4c/b9/a34cb911-40fc-5f0c-e862-14bd171a77aa/mzaf_384792072030970151.plus.aac.p.m4a",
-     "fromLineup": true
-    },
-    {
      "artist": "Paul Elstak & DYEN",
      "track": "Psycho",
      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/22/25/f72225a2-2d9f-f05d-79a5-f59017b88ed6/mzaf_14087216199179621697.plus.aac.p.m4a",
+     "fromLineup": true
+    },
+    {
+     "artist": "Kander",
+     "track": "Blood Shed",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/14/c6/a214c697-fbee-2b97-13d6-751de3dcef3e/mzaf_2204256489365823577.plus.aac.p.m4a",
      "fromLineup": true
     },
     {
@@ -1975,15 +1975,15 @@
      "fromLineup": true
     },
     {
-     "artist": "Leonie Meijer & Joost Marsman",
-     "track": "Wacht Tot Ik Bij Je Ben (Album Versie)",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/b9/0c/4cb90c36-d8f8-b3d0-532e-7ed1de831473/mzaf_260434918378845186.plus.aac.p.m4a",
-     "fromLineup": true
-    },
-    {
      "artist": "Purple Disco Machine",
      "track": "Dopamine (feat. Eyelar)",
      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/28/bb/9928bb41-4aa3-2cb9-66f2-cba268f56f45/mzaf_7902391562903172080.plus.aac.p.m4a",
+     "fromLineup": false
+    },
+    {
+     "artist": "Chic",
+     "track": "I Want Your Love (2018 Remaster)",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d8/5b/3f/d85b3fd1-f121-e72b-cb4e-dcc9b585c5da/mzaf_3910007060224437681.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -2512,10 +2512,10 @@
      "fromLineup": true
     },
     {
-     "artist": "Fiona Bevan",
-     "track": "Night Vision",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/9f/d6/ae9fd609-8147-0f4f-aa98-6289f8b035e5/mzaf_2171692150096437509.plus.aac.p.m4a",
-     "fromLineup": true
+     "artist": "Folamour",
+     "track": "These Are Just Places to Me Now",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/21/88/ad/2188ade5-5e7e-9663-6653-88aa6445e2fe/mzaf_9876701679075377344.plus.aac.p.m4a",
+     "fromLineup": false
     }
    ]
   }
@@ -3089,9 +3089,9 @@
    "hasLineupAudio": true,
    "tracks": [
     {
-     "artist": "Souljamz",
-     "track": "Huele a Muerto",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/8d/72/b8/8d72b8ba-cc87-ff2f-b22c-31f818339ef1/mzaf_14995276165013857784.plus.aac.p.m4a",
+     "artist": "Paul Sparkes",
+     "track": "Space N Time Feat. Irwin Sparkes (Vocal Mix)",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/b4/8c/62/b48c62ae-9997-0c19-d442-14a9fb039b0a/mzaf_5245499693742667531.plus.aac.p.m4a",
      "fromLineup": true
     },
     {
@@ -3199,14 +3199,8 @@
    "vibeLabel": "Amsterdam Club House & Groove",
    "keyOffset": 5,
    "seed": 408,
-   "hasLineupAudio": true,
+   "hasLineupAudio": false,
    "tracks": [
-    {
-     "artist": "Darren Criss, Jeremy Jordan, Carlos Valdes & John Barrowman",
-     "track": "Put a Little Love in Your Heart",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/3f/4e/793f4ea4-423b-9d9e-0af8-63b0917156b8/mzaf_16381987741809631912.plus.aac.p.m4a",
-     "fromLineup": true
-    },
     {
      "artist": "Dam Swindle",
      "track": "Yes, No, Maybe (feat. Tom Misch & Lorenz Rhode)",
@@ -3217,6 +3211,12 @@
      "artist": "Young Marco",
      "track": "What You Say?",
      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/94/7f/c1/947fc10d-523a-c283-4bf9-72d69759317f/mzaf_13428972681185748311.plus.aac.p.m4a",
+     "fromLineup": false
+    },
+    {
+     "artist": "Hunee",
+     "track": "Rare Happiness",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/99/4b/5b/994b5bf2-79aa-63ba-8634-00aff99e24c3/mzaf_6728359787490313974.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -5776,9 +5776,9 @@
   ],
   "id": "thuishaven-01-jan-de-thuishaven-nieuwjaarsdans-with-tjade-friends-2027-01-01",
   "audio": {
-   "engine": "melodic-house",
-   "bpm": 122,
-   "vibeLabel": "Melodic House & Deep Progressive",
+   "engine": "groovy-house",
+   "bpm": 125,
+   "vibeLabel": "Amsterdam Club House & Groove",
    "keyOffset": 6,
    "seed": 694,
    "hasLineupAudio": true,
@@ -5790,15 +5790,15 @@
      "fromLineup": true
     },
     {
-     "artist": "Ben Böhmer",
-     "track": "Beyond Beliefs",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/e6/f0/98e6f0ba-5632-7ec4-c0ab-9dcbed767d6c/mzaf_2335830710487971418.plus.aac.p.m4a",
+     "artist": "Inner City",
+     "track": "Big Fun",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/42/cf/a842cf99-1cda-37c4-9e88-af44345f424b/mzaf_4940792745567137103.plus.aac.p.m4a",
      "fromLineup": false
     },
     {
-     "artist": "Miss Melera",
-     "track": "Mint",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d9/9f/ed/d99fed74-5225-f9c4-52b5-0013699e80f6/mzaf_3407832501895080144.plus.aac.p.m4a",
+     "artist": "Dam Swindle",
+     "track": "Thoughts of She",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/61/40/006140a5-11e6-5916-2399-35ebdacf71a8/mzaf_50827974969223120.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -6067,9 +6067,9 @@
   ],
   "id": "shelter-bibi-hunee-b2b-ryan-elliott-tonno-disko-2027-01-01",
   "audio": {
-   "engine": "minimal-tech-house",
-   "bpm": 130,
-   "vibeLabel": "Minimal & Groovy Tech House",
+   "engine": "groovy-house",
+   "bpm": 128,
+   "vibeLabel": "Amsterdam Club House & Groove",
    "keyOffset": 4,
    "seed": 328,
    "hasLineupAudio": true,
@@ -6087,9 +6087,9 @@
      "fromLineup": true
     },
     {
-     "artist": "Chris Stussy",
-     "track": "Deep Gems",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f9/bc/27/f9bc27a7-5c9f-e33a-0c3f-909487df4693/mzaf_10631901697962648724.plus.aac.p.m4a",
+     "artist": "Inner City",
+     "track": "Good Life",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/33/9d/5c339d69-3b16-d9c5-6fde-4b044bee24af/mzaf_17356095143924191333.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -6131,14 +6131,8 @@
    "vibeLabel": "Underground & Detroit Techno",
    "keyOffset": 2,
    "seed": 531,
-   "hasLineupAudio": true,
+   "hasLineupAudio": false,
    "tracks": [
-    {
-     "artist": "Andy Williams",
-     "track": "It's the Most Wonderful Time of the Year",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/7d/09/5e7d0912-1ce7-02bf-693b-c8e245d7b2f2/mzaf_14687228899021299883.plus.aac.p.m4a",
-     "fromLineup": true
-    },
     {
      "artist": "Rødhåd",
      "track": "Mines of Mars",
@@ -6149,6 +6143,12 @@
      "artist": "Deetron",
      "track": "Runnin'",
      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2b/93/83/2b938392-bcda-a627-9835-7af07587136b/mzaf_112723981023602790.plus.aac.p.m4a",
+     "fromLineup": false
+    },
+    {
+     "artist": "DJ Bone",
+     "track": "Under Surveillance",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/17/e6/a617e646-ab0e-10ab-c8d6-a2586814e98a/mzaf_8764786351725225216.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -6450,8 +6450,8 @@
   "date": "2027-01-01",
   "time": "20:00–03:00",
   "session": "new-years-day",
-  "primary_genre": "Techno",
-  "music_tags": "House, Disco, Techno, Disco & Funk",
+  "primary_genre": "House",
+  "music_tags": "House, Disco, Groove",
   "ticket_status": "available",
   "price": "€25",
   "resale_status": "not-needed",
@@ -6467,14 +6467,13 @@
   "tags": [
    "House",
    "Disco",
-   "Techno",
-   "Disco & Funk"
+   "Groove"
   ],
   "id": "noorderlicht-fest1fest-2027-01-01",
   "audio": {
-   "engine": "underground-techno",
-   "bpm": 135,
-   "vibeLabel": "Underground & Detroit Techno",
+   "engine": "groovy-house",
+   "bpm": 125,
+   "vibeLabel": "Amsterdam Club House & Groove",
    "keyOffset": 2,
    "seed": 73,
    "hasLineupAudio": true,
@@ -6486,15 +6485,15 @@
      "fromLineup": true
     },
     {
-     "artist": "Guus Mentink, Natalie Robinson & Henk Robers",
-     "track": "N'oubliez Jamais (feat. Jan Pardon, Hans Kampers, Willem de Bie & Ronald van Drunen)",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/0a/54/43/0a544339-1382-86f3-efd5-4559c681c0e2/mzaf_3479285461309727137.plus.aac.p.m4a",
-     "fromLineup": true
+     "artist": "Inner City",
+     "track": "Good Life",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/33/9d/5c339d69-3b16-d9c5-6fde-4b044bee24af/mzaf_17356095143924191333.plus.aac.p.m4a",
+     "fromLineup": false
     },
     {
-     "artist": "Deetron",
-     "track": "Photon",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/00/00/41/000041cb-7753-c579-5d03-0ef2179c01c8/mzaf_14813989129176339050.plus.aac.p.m4a",
+     "artist": "Young Marco",
+     "track": "What You Say?",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/94/7f/c1/947fc10d-523a-c283-4bf9-72d69759317f/mzaf_13428972681185748311.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -6642,29 +6641,29 @@
   ],
   "id": "madam-a-dam-toren-madam-by-night-invites-janick-s-b2b-ra-z-luca-brandse-toby-b2b",
   "audio": {
-   "engine": "minimal-tech-house",
-   "bpm": 128,
-   "vibeLabel": "Minimal & Groovy Tech House",
+   "engine": "vocal-club-house",
+   "bpm": 125,
+   "vibeLabel": "Uplifting Vocal & Disco House",
    "keyOffset": 4,
    "seed": 144,
    "hasLineupAudio": false,
    "tracks": [
     {
-     "artist": "Chris Stussy",
-     "track": "Jus Playin",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2a/81/19/2a811934-325d-8bf9-7b4d-e332c2273ef4/mzaf_8027305475921129637.plus.aac.p.m4a",
+     "artist": "Dom Dolla",
+     "track": "San Frandisco",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/b1/13/4ab113e7-d1bd-c5d5-5503-434bafe21198/mzaf_11953436013989829804.plus.aac.p.m4a",
      "fromLineup": false
     },
     {
-     "artist": "Across Boundaries, CHRIS STASSY & Locklead",
-     "track": "Pumpin'",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/25/9b/f7259b5c-ea46-d478-8655-5e4cc25ea4d6/mzaf_17198063110524613296.plus.aac.p.m4a",
+     "artist": "Claptone",
+     "track": "No Eyes (feat. JAW)",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/9a/7d/a49a7d26-f46f-14b2-91e1-758cd2edd844/mzaf_1917877999953931839.plus.aac.p.m4a",
      "fromLineup": false
     },
     {
-     "artist": "ANOTR & Abel Balder",
-     "track": "Relax My Eyes",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/fa/5b/bffa5b21-ace3-f449-c004-68316f3ed29b/mzaf_17172243962010460087.plus.aac.p.m4a",
+     "artist": "Mr. Belt & Wezol",
+     "track": "It's Not Right (But It's Ok)",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/3c/9d/b13c9d7b-e4ae-e9ba-84ad-bd5f8e006154/mzaf_6222274154199542979.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
@@ -6779,9 +6778,9 @@
      "fromLineup": false
     },
     {
-     "artist": "Mr. Belt & Wezol & Ruze",
-     "track": "Ain't Nobody",
-     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/75/7f/16757f56-51fd-0249-09d3-8569d3081364/mzaf_2572347483880192853.plus.aac.p.m4a",
+     "artist": "Mr. Belt & Wezol",
+     "track": "It's Not Right (But It's Ok)",
+     "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/3c/9d/b13c9d7b-e4ae-e9ba-84ad-bd5f8e006154/mzaf_6222274154199542979.plus.aac.p.m4a",
      "fromLineup": false
     }
    ]
