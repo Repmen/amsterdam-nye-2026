@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amsterdam NYE 2026/2027 Party Finder</title>
+  <meta name="description" content="Alle 126 Oud &amp; Nieuw en Nieuwjaarsdag feesten in Amsterdam — met live ticketstatus, uitverkocht/resale check (TicketSwap &amp; RA Resale), muziekgenres, buurtfilters en 36s DJ Vibe Mini-Mixes." />
+  <meta property="og:title" content="Amsterdam NYE 2026/2027 Party Finder" />
+  <meta property="og:description" content="126 Amsterdamse NYE-feesten met live ticketstatus, TicketSwap/RA resale, multi-select genre- &amp; buurtfilters en 36s DJ audio previews." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <!--__STANDALONE_THEME_FALLBACK__-->
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .card-hover { transition: border-color 140ms ease, transform 140ms ease; }
+    .card-hover:hover { border-color: var(--foreground); }
+    .chip-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .tooltip-box { pointer-events: none; z-index: 50; transition: opacity 100ms ease; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .chev { transform: rotate(90deg); }
+    .chev { transition: transform 150ms ease; }
+    .genre-bar { cursor: pointer; transition: opacity 120ms ease; }
+    .genre-bar:hover { opacity: 0.82; }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.28); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar { transform-origin: bottom; animation: eqBounce 0.55s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { animation-delay: 0.14s; animation-duration: 0.48s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.28s; animation-duration: 0.62s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.08s; animation-duration: 0.51s; }
+    body.has-player { padding-bottom: 112px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1.5 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight m-0">Amsterdam NYE Party Finder</h1>
+          <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] tabular-nums">2026 → 2027</span>
+          <span id="countdown-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums"></span>
+          <span id="last-scrape-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">Laatste check: —</span>
+        </div>
+        <p id="summary-lede" class="text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed m-0"></p>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] shrink-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)]">
+          <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          <span>RA + DJGuide + Partyflock</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- KPI Tiles -->
+    <section id="kpi-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></section>
+
+    <!-- Uitgelicht & Snel Handelen (Needs Attention) -->
+    <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold m-0">Uitgelicht &amp; snel handelen</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 m-0">Jouw shortlist, feesten met laatste tickets (Final Release) en populairste uitverkochte feesten met actieve RA Resale of TicketSwap.</p>
+        </div>
+        <span id="highlight-count" class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">0</span>
+      </div>
+      <div id="highlight-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </section>
+
+    <!-- Statistics Charts -->
+    <section class="space-y-3">
+      <h2 class="text-base font-semibold m-0">Overzicht &amp; muziekgenres</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0">
+          <h3 class="text-sm font-semibold m-0">Ticket- &amp; resale-status</h3>
+          <div id="status-chart" class="relative min-h-[96px]"></div>
+        </div>
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0">
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 class="text-sm font-semibold m-0">Feestjes per muziektype</h3>
+            <span class="text-xs text-[var(--muted-foreground)]">Klik op een balk om te filteren</span>
+          </div>
+          <div id="genre-chart" class="relative min-h-[165px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-4 space-y-3">
+      <!-- Top row: Search + Sort + Mobile filter toggle + Count/Reset -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <input id="filter-q" type="search" placeholder="Zoek op feest, club, DJ/line-up, buurt of genre..."
+          class="flex-1 min-w-[200px] text-sm px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        <select id="filter-sort"
+          class="text-sm px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
+          <option value="popular">Sorteer: Populairst</option>
+          <option value="status">Sorteer: Beschikbaarheid</option>
+          <option value="price">Sorteer: Prijs laag → hoog</option>
+          <option value="name">Sorteer: Naam A–Z</option>
+        </select>
+        <button id="btn-mobile-filters" class="sm:hidden text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">Filters</button>
+      </div>
+
+      <!-- Multi-select filter rows (always open on desktop sm:, toggleable on mobile) -->
+      <div id="filter-drawer" class="hidden sm:block space-y-2.5 pt-1 border-t border-[var(--border)]">
+        <!-- Muziektypes (multi-select) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">Muziektypes <span id="genre-sel-badge" class="font-normal">(alle — klik meerdere om te combineren)</span></span>
+            <button id="btn-clear-genres" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer bg-transparent border-0 p-0">Wis muziektypes</button>
+          </div>
+          <div id="genre-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Buurten (multi-select) -->
+        <div class="space-y-1.5 pt-1 border-t border-[var(--border)]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">Buurten <span id="nb-sel-badge" class="font-normal">(alle — klik meerdere om te combineren)</span></span>
+            <button id="btn-clear-nbs" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer bg-transparent border-0 p-0">Wis buurten</button>
+          </div>
+          <div id="nb-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Datum & Ticketstatus chips -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-1.5" id="session-chips">
+            <button data-session="all" class="chip-active text-xs px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer transition-colors">Alle dagen</button>
+            <button data-session="nye-night" class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer transition-colors">31 Dec · NYE Nacht</button>
+            <button data-session="new-years-day" class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer transition-colors">1 Jan · Nieuwjaarsdag</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="status-chips">
+            <button data-status="available" class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer transition-colors">Nog tickets</button>
+            <button data-status="last-tickets" class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer transition-colors">Laatste tickets</button>
+            <button data-status="resale" class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer transition-colors">Resale actief</button>
+            <button data-status="sold-out" class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer transition-colors">Uitverkocht</button>
+            <button data-status="shortlist" class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer transition-colors">★ Shortlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result count & Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border)]">
+        <span id="filter-result-count" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+        <button id="btn-reset" class="hidden text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Alle filters wissen</button>
+      </div>
+    </section>
+
+    <!-- 3-Column Party Board (inspired by JobFinder's 3-Tier Board) -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold m-0">Alle Amsterdamse NYE feestjes op ticketstatus</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5 m-0">Klik op ★ om een feest aan je shortlist toe te voegen (of als 'Gekocht' te markeren). Gebruik de TicketSwap / RA Resale knoppen voor uitverkochte events.</p>
+        </div>
+      </div>
+
+      <!-- Mobile column switcher (< lg) -->
+      <div class="flex lg:hidden gap-1.5 overflow-x-auto pb-1" id="mobile-col-tabs">
+        <button data-col="all" class="chip-active text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] whitespace-nowrap cursor-pointer">Alle kolommen</button>
+        <button data-col="avail" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] whitespace-nowrap cursor-pointer">Beschikbaar</button>
+        <button data-col="sold" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] whitespace-nowrap cursor-pointer">Uitverkocht &amp; Resale</button>
+        <button data-col="check" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] whitespace-nowrap cursor-pointer">Check status</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+        <!-- Col 1: Available / Last tickets / Door only -->
+        <div id="col-avail" class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0">
+          <div class="pb-2.5 border-b border-[var(--border)]">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold m-0 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span>
+                Tickets beschikbaar &amp; laatste kans
+              </h3>
+              <span id="col-avail-count" class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">0</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 m-0">Direct kaarten te koop, final release of gratis/deurverkoop.</p>
+          </div>
+          <div id="list-avail" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Col 2: Sold out + Resale -->
+        <div id="col-sold" class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0">
+          <div class="pb-2.5 border-b border-[var(--border)]">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold m-0 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--error)]"></span>
+                Uitverkocht — Resale checken
+              </h3>
+              <span id="col-sold-count" class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">0</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 m-0">Reguliere verkoop uitverkocht; met RA Resale, directe TicketSwap of zoeklink.</p>
+          </div>
+          <div id="list-sold" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Col 3: Status to verify / smaller club nights -->
+        <div id="col-check" class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3 min-w-0">
+          <div class="pb-2.5 border-b border-[var(--border)]">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold m-0 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[var(--chart-2)]"></span>
+                Overige feesten — Check tickets
+              </h3>
+              <span id="col-check-count" class="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">0</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 m-0">Ticketstatus niet automatisch uitgelezen — klik door naar ticketshop of TicketSwap.</p>
+          </div>
+          <div id="list-check" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Shortlist Export & Complete Table -->
+    <section class="space-y-3">
+      <details id="shortlist-panel" class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4">
+        <summary class="flex items-center justify-between cursor-pointer select-none text-sm font-semibold">
+          <span class="flex items-center gap-2">
+            <span class="chev inline-block text-xs text-[var(--muted-foreground)]">&#9654;</span>
+            Mijn shortlist &amp; gekochte tickets (deel met vrienden)
+          </span>
+          <span id="shortlist-table-count" class="text-xs font-normal px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">0</span>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-[var(--muted-foreground)] m-0">Jouw favorieten worden lokaal in je browser bewaard.</p>
+            <button id="btn-copy-shortlist" class="text-xs px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer border-0">Kopieer lijst voor WhatsApp</button>
+          </div>
+          <div id="shortlist-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </details>
+
+      <details class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4">
+        <summary class="flex items-center justify-between cursor-pointer select-none text-sm font-semibold">
+          <span class="flex items-center gap-2">
+            <span class="chev inline-block text-xs text-[var(--muted-foreground)]">&#9654;</span>
+            Volledige tabel (alle gefilterde feestjes)
+          </span>
+          <span id="full-table-count" class="text-xs font-normal px-2 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">0</span>
+        </summary>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Feest</th>
+                <th class="py-2 pr-3 font-medium">Locatie &amp; Buurt</th>
+                <th class="py-2 pr-3 font-medium whitespace-nowrap">Datum / Tijd</th>
+                <th class="py-2 pr-3 font-medium">Muziektype</th>
+                <th class="py-2 pr-3 font-medium">Ticketstatus</th>
+                <th class="py-2 pr-3 font-medium">Resale</th>
+                <th class="py-2 pr-3 font-medium">Prijs</th>
+                <th class="py-2 font-medium">Bronnen</th>
+              </tr>
+            </thead>
+            <tbody id="full-table-body" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <footer class="pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+      Data gegenereerd uit <code class="text-[var(--code-foreground)]">parties.csv</code> (gescraped via Resident Advisor, DJGuide, Partyflock, Eventbrite &amp; officiële clubpagina's). Elke kaart bevat een 36-seconden DJ Vibe Mini-Mix (3 tracks van 12s die met een 2,5s DJ-crossfade in elkaar overgaan, plus automatische Web Audio synth-mix fallback).
+    </footer>
+  </div>
+
+  <!-- Docked Bottom DJ Vibe Mini-Mix Player -->
+  <div id="vibe-dock" class="hidden fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--border)] bg-[var(--card)] shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2.5">
+      <!-- Left: Now Playing Info -->
+      <div class="flex items-center gap-2.5 min-w-0 sm:w-[30%]">
+        <button id="dock-play" class="w-9 h-9 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 cursor-pointer border-0 text-sm font-bold" title="Speel / Pauze">❚❚</button>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="dock-title" class="text-xs sm:text-sm font-semibold truncate"></span>
+          </div>
+          <div id="dock-sub" class="text-xs text-[var(--muted-foreground)] truncate"></div>
+        </div>
+        <button id="dock-close-m" class="sm:hidden text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">✕</button>
+      </div>
+
+      <!-- Center: 3-Track Mini-Mix Timeline + Transport -->
+      <div class="flex-1 min-w-0 space-y-1">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <button id="dock-prev" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer text-xs" title="Vorige feestje">⏮</button>
+            <button id="dock-next" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer text-xs" title="Volgende feestje">⏭</button>
+            <span id="dock-track-now" class="truncate font-medium text-[var(--foreground)]"></span>
+          </div>
+          <span id="dock-time" class="tabular-nums text-[var(--muted-foreground)] shrink-0">0:00 / 0:36</span>
+        </div>
+        <div id="dock-segments" class="grid grid-cols-3 gap-1"></div>
+      </div>
+
+      <!-- Right: Visualizer + Mode Toggle + External Set Links + Volume -->
+      <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+        <canvas id="dock-viz" width="96" height="28" class="rounded bg-[var(--background)] border border-[var(--border)] shrink-0"></canvas>
+        <button id="dock-mode" class="text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer whitespace-nowrap" title="Wissel tussen echte DJ-track previews en Web Audio Synth Vibe"></button>
+        <a id="dock-sc" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--link)] hover:underline whitespace-nowrap">SoundCloud ↗</a>
+        <input id="dock-vol" type="range" min="0" max="1" step="0.05" value="0.75" class="w-14 accent-[var(--primary)] cursor-pointer" aria-label="Volume" />
+        <button id="dock-close" class="hidden sm:inline-flex text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer" title="Sluit speler">✕</button>
+      </div>
+    </div>
+    <div id="dock-notice" class="hidden px-3 sm:px-5 pb-1.5 max-w-7xl mx-auto text-xs text-[var(--muted-foreground)]"></div>
+  </div>
+
+  <script id="parties-data" type="application/json">/*__PARTIES_JSON__*/[]</script>
+  <script>
+    (function () {
+      const rawText = document.getElementById('parties-data').textContent.replace('/*__PARTIES_JSON__*/', '').trim();
+      const PARTIES = JSON.parse(rawText || '[]');
+      const STORAGE_KEY = 'amsterdam_nye_2026_shortlist_v1';
+
+      const savedStatuses = (() => {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) { return {}; }
+      })();
+
+      function getMyStatus(p) {
+        return savedStatuses[p.id] !== undefined ? savedStatuses[p.id] : (p.my_status || '');
+      }
+      function cycleMyStatus(p) {
+        const order = ['', 'shortlist', 'tickets-bought'];
+        const cur = getMyStatus(p);
+        const next = order[(order.indexOf(cur) + 1) % order.length];
+        savedStatuses[p.id] = next;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStatuses)); } catch (_) {}
+        renderAll();
+      }
+
+      const TICKET_LABEL = {
+        available: 'Tickets beschikbaar',
+        'last-tickets': 'Laatste tickets!',
+        'sold-out': 'Uitverkocht',
+        'door-only': 'Deurverkoop / Gratis',
+        unknown: 'Check status',
+      };
+      const RESALE_LABEL = {
+        'ra-resale': 'RA Resale actief',
+        ticketswap: 'TicketSwap actief',
+        'official-resale': 'Officiële resale',
+        waitlist: 'Wachtlijst',
+        'ticketswap-search': 'Zoek op TicketSwap',
+        'not-needed': 'Regulier open',
+        'no-resale': 'Geen resale',
+        unknown: 'Check TicketSwap',
+      };
+      const GENRE_COLOR = {
+        House: 'var(--chart-1)',
+        Techno: 'var(--chart-3)',
+        'Hip-Hop & R&B': 'var(--chart-5)',
+        'Latin & Caribbean': 'var(--chart-6)',
+        'Pop & Retro Hits': 'var(--chart-2)',
+        'Disco & Funk': 'var(--chart-4)',
+        'Trance & Hard Dance': 'var(--error)',
+        'Bass & Electronic': 'var(--chart-2)',
+        'Eclectic & Live': 'var(--chart-4)',
+        'Eclectic & Club': 'var(--muted-foreground)',
+      };
+
+      const state = {
+        q: '',
+        genres: new Set(),
+        neighborhoods: new Set(),
+        session: 'all',
+        statuses: new Set(),
+        sort: 'popular',
+        mobileCol: 'all',
+      };
+
+      function el(tag, cls, text) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+
+      function badge(text, variant) {
+        const base = 'inline-flex items-center text-xs px-2 py-0.5 rounded-full border whitespace-nowrap tabular-nums';
+        const styles = {
+          default: 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]',
+          ok: 'border-[var(--success)] bg-[var(--success)] text-[var(--background)] font-medium',
+          'ok-line': 'border-[var(--success)] text-[var(--success)] bg-transparent font-medium',
+          warn: 'border-[var(--warning)] bg-[var(--warning)] text-[var(--background)] font-medium',
+          bad: 'border-[var(--error)] bg-[var(--error)] text-[var(--primary-foreground)] font-medium',
+          'bad-line': 'border-[var(--error)] text-[var(--error)] bg-transparent font-medium',
+          primary: 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium',
+          'primary-line': 'border-[var(--primary)] text-[var(--primary)] bg-transparent font-medium',
+        };
+        return el('span', base + ' ' + (styles[variant] || styles.default), text);
+      }
+
+      function genreBadge(genre) {
+        const b = el('span', 'inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-medium whitespace-nowrap');
+        const dot = el('span', 'w-2 h-2 rounded-full shrink-0');
+        dot.style.background = GENRE_COLOR[genre] || 'var(--chart-1)';
+        b.append(dot, document.createTextNode(genre || 'Eclectic'));
+        return b;
+      }
+
+      function parsePriceNum(p) {
+        if (!p) return 9999;
+        if (/gratis|free/i.test(p)) return 0;
+        const m = p.match(/(\d+(?:[.,]\d{2})?)/);
+        return m ? parseFloat(m[1].replace(',', '.')) : 9999;
+      }
+
+      function hasActiveResale(p) {
+        return ['ra-resale', 'ticketswap', 'official-resale'].includes(p.resale_status);
+      }
+
+      function fmtDateShort(p) {
+        const d = p.date === '2026-12-31' ? '31 dec' : (p.date === '2027-01-01' ? '1 jan' : p.date);
+        return p.time ? `${d} · ${p.time}` : d;
+      }
+
+      function matches(p) {
+        if (state.genres.size > 0 && !state.genres.has(p.primary_genre)) return false;
+        if (state.neighborhoods.size > 0 && !state.neighborhoods.has(p.neighborhood)) return false;
+        if (state.session === 'nye-night' && p.session !== 'nye-night') return false;
+        if (state.session === 'new-years-day' && p.session !== 'new-years-day') return false;
+        if (state.statuses.size > 0) {
+          let ok = false;
+          if (state.statuses.has('available') && ['available', 'last-tickets', 'door-only'].includes(p.ticket_status)) ok = true;
+          if (state.statuses.has('last-tickets') && p.ticket_status === 'last-tickets') ok = true;
+          if (state.statuses.has('resale') && hasActiveResale(p)) ok = true;
+          if (state.statuses.has('sold-out') && p.ticket_status === 'sold-out') ok = true;
+          if (state.statuses.has('shortlist') && !!getMyStatus(p)) ok = true;
+          if (!ok) return false;
+        }
+        if (state.q) {
+          const hay = [p.name, p.venue, p.neighborhood, p.primary_genre, p.music_tags, p.lineup, p.notes, p.sources].join(' ').toLowerCase();
+          if (!hay.includes(state.q.toLowerCase())) return false;
+        }
+        return true;
+      }
+
+      function sortParties(list) {
+        const statusOrder = { 'last-tickets': 0, available: 1, 'door-only': 2, 'sold-out': 3, unknown: 4 };
+        return [...list].sort((a, b) => {
+          if (state.sort === 'status') {
+            return (statusOrder[a.ticket_status] ?? 9) - (statusOrder[b.ticket_status] ?? 9) || (b.attending - a.attending);
+          }
+          if (state.sort === 'price') {
+            return parsePriceNum(a.price) - parsePriceNum(b.price) || (b.attending - a.attending);
+          }
+          if (state.sort === 'name') {
+            return a.name.localeCompare(b.name);
+          }
+          // Default: popular (shortlisted first slightly? no, keep pure attending + sold-out resale boost)
+          return (b.attending - a.attending) || (statusOrder[a.ticket_status] ?? 9) - (statusOrder[b.ticket_status] ?? 9) || a.name.localeCompare(b.name);
+        });
+      }
+
+      function buildPartyCard(p, opts) {
+        opts = opts || {};
+        const ms = getMyStatus(p);
+        let borderTone = 'border-[var(--border)]';
+        if (ms === 'tickets-bought') borderTone = 'border-[var(--success)] border-l-4';
+        else if (ms === 'shortlist') borderTone = 'border-[var(--primary)] border-l-4';
+        else if (p.ticket_status === 'last-tickets') borderTone = 'border-[var(--warning)] border-l-4';
+        else if (p.ticket_status === 'sold-out' && hasActiveResale(p)) borderTone = 'border-[var(--primary)] border-l-4';
+        else if (p.ticket_status === 'sold-out') borderTone = 'border-[var(--error)] border-l-4';
+        else if (p.ticket_status === 'available' || p.ticket_status === 'door-only') borderTone = 'border-[var(--success)] border-l-4';
+
+        const card = el('div', 'card-hover rounded-lg border p-3 space-y-2 bg-[var(--background)] min-w-0 ' + borderTone);
+
+        // Top row: venue + neighborhood & date/time
+        const top = el('div', 'flex items-start justify-between gap-2');
+        const loc = el('span', 'text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-medium break-words', `${p.venue}${p.neighborhood && p.neighborhood !== 'Amsterdam' ? ' · ' + p.neighborhood : ''}`);
+        const dtTag = el('span', 'text-xs text-[var(--muted-foreground)] whitespace-nowrap shrink-0 tabular-nums', fmtDateShort(p));
+        top.append(loc, dtTag);
+        card.append(top);
+
+        // Title + Star button
+        const titleRow = el('div', 'flex items-start justify-between gap-2');
+        const primaryUrl = /^https?:\/\//i.test(p.event_url || p.ticket_url || '') ? (p.event_url || p.ticket_url) : '';
+        let titleEl;
+        if (primaryUrl) {
+          titleEl = el('a', 'text-sm font-semibold leading-snug break-words text-[var(--foreground)] hover:text-[var(--link)] hover:underline', p.name);
+          titleEl.href = primaryUrl; titleEl.target = '_blank'; titleEl.rel = 'noopener noreferrer';
+        } else {
+          titleEl = el('div', 'text-sm font-semibold leading-snug break-words', p.name);
+        }
+        const starBtn = el('button', 'text-xs px-2 py-0.5 rounded-md border cursor-pointer shrink-0 transition-colors ' + (
+          ms === 'tickets-bought'
+            ? 'border-[var(--success)] bg-[var(--success)] text-[var(--background)] font-medium'
+            : ms === 'shortlist'
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium'
+              : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+        ), ms === 'tickets-bought' ? '✓ Gekocht' : (ms === 'shortlist' ? '★ Shortlist' : '☆'));
+        starBtn.title = 'Klik om te wisselen: Shortlist -> Tickets gekocht -> Uit';
+        starBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); cycleMyStatus(p); });
+        titleRow.append(titleEl, starBtn);
+        card.append(titleRow);
+
+        // Genre & subgenre tags
+        const genreRow = el('div', 'flex flex-wrap items-center gap-1.5');
+        genreRow.append(genreBadge(p.primary_genre));
+        (p.tags || []).filter((t) => t.toLowerCase() !== (p.primary_genre || '').toLowerCase()).slice(0, 3).forEach((t) => {
+          genreRow.append(badge(t, 'default'));
+        });
+        card.append(genreRow);
+
+        // Ticket & Resale status badges
+        const statusRow = el('div', 'flex flex-wrap items-center gap-1.5');
+        const tsVar = p.ticket_status === 'sold-out' ? 'bad'
+          : p.ticket_status === 'last-tickets' ? 'warn'
+          : (p.ticket_status === 'available' || p.ticket_status === 'door-only') ? 'ok-line'
+          : 'default';
+        statusRow.append(badge(TICKET_LABEL[p.ticket_status] || p.ticket_status, tsVar));
+
+        if (p.resale_status === 'ra-resale') {
+          statusRow.append(badge('RA Resale ✓', 'primary'));
+        } else if (p.resale_status === 'ticketswap') {
+          statusRow.append(badge('TicketSwap ✓', 'primary-line'));
+        } else if (p.resale_status === 'official-resale') {
+          statusRow.append(badge('Officiële resale ✓', 'primary-line'));
+        } else if (p.resale_status === 'waitlist') {
+          statusRow.append(badge('Wachtlijst', 'warn'));
+        } else if (p.ticket_status === 'sold-out') {
+          statusRow.append(badge('Resale: check TicketSwap', 'default'));
+        }
+
+        if (p.price) statusRow.append(badge(p.price, 'default'));
+        if (p.age) statusRow.append(badge(p.age, 'default'));
+        if (p.attending >= 20) statusRow.append(badge(`${p.attending} geïnteresseerd`, 'default'));
+        card.append(statusRow);
+
+        // Lineup or notes
+        if (p.lineup) {
+          const lu = p.lineup.length > 110 ? p.lineup.slice(0, 107) + '...' : p.lineup;
+          card.append(el('div', 'text-xs text-[var(--muted-foreground)] leading-snug break-words', 'Line-up: ' + lu));
+        } else if (p.notes && !opts.compact) {
+          const nt = p.notes.length > 120 ? p.notes.slice(0, 117) + '...' : p.notes;
+          card.append(el('div', 'text-xs text-[var(--muted-foreground)] leading-snug break-words', nt));
+        }
+
+        // Inline 15s DJ Vibe Mini-Mix Strip
+        if (p.audio) {
+          const isThisPlaying = VIBE.isPlayingParty(p.id);
+          const audioStrip = el('div', 'flex items-center gap-2 px-2.5 py-1.5 rounded-md border ' + (
+            isThisPlaying
+              ? 'border-[var(--primary)] bg-[var(--card)]'
+              : 'border-[var(--border)] bg-[var(--card)]'
+          ));
+          const playBtn = el('button', 'inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full cursor-pointer border shrink-0 font-medium transition-colors ' + (
+            isThisPlaying
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]'
+          ));
+          if (isThisPlaying) {
+            const eq = el('span', 'inline-flex items-end gap-[2px] h-3');
+            for (let i = 0; i < 4; i++) eq.append(el('span', 'eq-bar w-[2px] h-full bg-current rounded-sm'));
+            playBtn.append(eq, document.createTextNode('Pauze'));
+          } else {
+            playBtn.textContent = '▶ Vibe mix';
+          }
+          playBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            VIBE.toggleParty(p);
+          });
+
+          const infoCol = el('div', 'min-w-0 flex-1');
+          const trackArtists = (p.audio.tracks || []).map((t) => t.artist).filter((v, i, a) => a.indexOf(v) === i);
+          const vibeTop = el('div', 'text-xs font-medium text-[var(--foreground)] truncate',
+            `${p.audio.bpm} BPM · ${p.audio.vibeLabel}`);
+          const vibeSub = el('div', 'text-xs text-[var(--muted-foreground)] truncate',
+            trackArtists.length
+              ? (p.audio.hasLineupAudio ? 'Line-up mix: ' : 'Stijl mix: ') + trackArtists.join(' · ')
+              : '36s DJ mini-mix preview');
+          infoCol.append(vibeTop, vibeSub);
+          audioStrip.append(playBtn, infoCol);
+          card.append(audioStrip);
+        }
+
+        // Action links row
+        const actions = el('div', 'flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--border)] text-xs');
+        const tUrl = /^https?:\/\//i.test(p.ticket_url || '') ? p.ticket_url : primaryUrl;
+        if (tUrl) {
+          const a = el('a', 'text-[var(--link)] hover:underline font-medium', p.ticket_status === 'sold-out' ? 'Eventpagina ↗' : 'Tickets / Info ↗');
+          a.href = tUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          actions.append(a);
+        }
+        if (/^https?:\/\//i.test(p.resale_url || '')) {
+          const isDirect = p.resale_status === 'ra-resale' || p.resale_status === 'ticketswap' || p.resale_status === 'official-resale';
+          const lbl = p.resale_status === 'ra-resale' ? 'RA Resale ↗'
+            : p.resale_status === 'ticketswap' ? 'TicketSwap ↗'
+            : 'Zoek TicketSwap ↗';
+          const ra = el('a', (isDirect || p.ticket_status === 'sold-out' ? 'text-[var(--primary)] font-medium' : 'text-[var(--muted-foreground)]') + ' hover:underline', lbl);
+          ra.href = p.resale_url; ra.target = '_blank'; ra.rel = 'noopener noreferrer';
+          actions.append(ra);
+        }
+        if (p.session === 'new-years-day') {
+          actions.append(el('span', 'ml-auto text-[var(--muted-foreground)]', '1 jan'));
+        }
+        card.append(actions);
+        return card;
+      }
+
+      function renderFilterPills() {
+        const genres = new Map();
+        const nbs = new Map();
+        PARTIES.forEach((p) => {
+          genres.set(p.primary_genre, (genres.get(p.primary_genre) || 0) + 1);
+          nbs.set(p.neighborhood, (nbs.get(p.neighborhood) || 0) + 1);
+        });
+
+        // Genre multi-select pills
+        const gBox = document.getElementById('genre-pills');
+        gBox.replaceChildren(...[...genres.entries()].sort((a, b) => b[1] - a[1]).map(([g, c]) => {
+          const active = state.genres.has(g);
+          const btn = el('button', 'inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border cursor-pointer transition-colors tabular-nums ' + (
+            active
+              ? 'chip-active font-medium'
+              : 'border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]'
+          ));
+          const dot = el('span', 'w-2 h-2 rounded-full shrink-0');
+          dot.style.background = active ? 'var(--primary-foreground)' : (GENRE_COLOR[g] || 'var(--chart-1)');
+          btn.append(dot, document.createTextNode(`${g} (${c})`));
+          btn.addEventListener('click', () => {
+            if (state.genres.has(g)) state.genres.delete(g);
+            else state.genres.add(g);
+            renderFilterPills();
+            renderCharts();
+            renderFiltered();
+          });
+          return btn;
+        }));
+
+        const gBadge = document.getElementById('genre-sel-badge');
+        const gClear = document.getElementById('btn-clear-genres');
+        if (state.genres.size > 0) {
+          gBadge.textContent = `(${state.genres.size} geselecteerd)`;
+          gClear.classList.remove('hidden');
+        } else {
+          gBadge.textContent = '(alle — klik meerdere om te combineren)';
+          gClear.classList.add('hidden');
+        }
+
+        // Neighborhood multi-select pills
+        const nBox = document.getElementById('nb-pills');
+        nBox.replaceChildren(...[...nbs.entries()].sort((a, b) => b[1] - a[1]).map(([nb, c]) => {
+          const active = state.neighborhoods.has(nb);
+          const btn = el('button', 'inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full border cursor-pointer transition-colors tabular-nums ' + (
+            active
+              ? 'chip-active font-medium'
+              : 'border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)]'
+          ), `${nb} (${c})`);
+          btn.addEventListener('click', () => {
+            if (state.neighborhoods.has(nb)) state.neighborhoods.delete(nb);
+            else state.neighborhoods.add(nb);
+            renderFilterPills();
+            renderFiltered();
+          });
+          return btn;
+        }));
+
+        const nBadge = document.getElementById('nb-sel-badge');
+        const nClear = document.getElementById('btn-clear-nbs');
+        if (state.neighborhoods.size > 0) {
+          nBadge.textContent = `(${state.neighborhoods.size} geselecteerd)`;
+          nClear.classList.remove('hidden');
+        } else {
+          nBadge.textContent = '(alle — klik meerdere om te combineren)';
+          nClear.classList.add('hidden');
+        }
+
+        // Mobile button badge
+        const totalActive = state.genres.size + state.neighborhoods.size + state.statuses.size + (state.session !== 'all' ? 1 : 0);
+        const mBtn = document.getElementById('btn-mobile-filters');
+        if (mBtn) mBtn.textContent = totalActive ? `Filters (${totalActive})` : 'Filters';
+      }
+
+      function renderHeaderAndKPIs() {
+        const last = PARTIES.reduce((m, p) => (p.last_checked > m ? p.last_checked : m), '');
+        document.getElementById('last-scrape-badge').textContent = 'Laatste check: ' + (last || '—');
+
+        const now = new Date();
+        const nye = new Date(2026, 11, 31);
+        const days = Math.ceil((nye - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+        document.getElementById('countdown-badge').textContent = days > 0 ? `Nog ${days} dagen tot NYE` : (days === 0 ? 'Vandaag is NYE!' : 'NYE 2026/2027');
+
+        const total = PARTIES.length;
+        const nyeNight = PARTIES.filter((p) => p.session === 'nye-night').length;
+        const nyd = total - nyeNight;
+        const avail = PARTIES.filter((p) => p.ticket_status === 'available' || p.ticket_status === 'door-only').length;
+        const lastTix = PARTIES.filter((p) => p.ticket_status === 'last-tickets').length;
+        const soldOut = PARTIES.filter((p) => p.ticket_status === 'sold-out');
+        const soldWithResale = soldOut.filter(hasActiveResale).length;
+        const soldOther = soldOut.length - soldWithResale;
+        const shortlistCount = PARTIES.filter((p) => !!getMyStatus(p)).length;
+        const boughtCount = PARTIES.filter((p) => getMyStatus(p) === 'tickets-bought').length;
+
+        document.getElementById('summary-lede').innerHTML =
+          `<strong class="text-[var(--foreground)] tabular-nums">${total}</strong> Amsterdamse NYE feestjes gevonden ` +
+          `(<strong class="text-[var(--foreground)] tabular-nums">${nyeNight}</strong> op Oudejaarsnacht, <strong class="text-[var(--foreground)] tabular-nums">${nyd}</strong> op Nieuwjaarsdag): ` +
+          `<strong class="text-[var(--foreground)] tabular-nums">${avail + lastTix}</strong> nog tickets beschikbaar, ` +
+          `<strong class="text-[var(--foreground)] tabular-nums">${soldOut.length}</strong> uitverkocht ` +
+          `(<strong class="text-[var(--foreground)] tabular-nums">${soldWithResale}</strong> met bevestigde RA Resale / TicketSwap).`;
+
+        const kpis = [
+          { label: 'Totaal feestjes', value: total, accent: 'border-[var(--border)]', numCls: 'text-[var(--foreground)]', note: `${nyeNight} NYE · ${nyd} Nieuwjaarsdag` },
+          { label: 'Tickets beschikbaar', value: avail, accent: 'border-[var(--success)]', numCls: 'text-[var(--success)]', note: 'Direct regulier te koop' },
+          { label: 'Laatste tickets', value: lastTix, accent: lastTix > 0 ? 'border-[var(--warning)]' : 'border-[var(--border)]', numCls: lastTix > 0 ? 'text-[var(--warning)]' : 'text-[var(--foreground)]', note: 'Final release / bijna weg' },
+          { label: 'Uitverkocht + Resale', value: soldWithResale, accent: 'border-[var(--primary)]', numCls: 'text-[var(--primary)]', note: 'RA Resale / TicketSwap ✓' },
+          { label: 'Uitverkocht (overig)', value: soldOther, accent: soldOther > 0 ? 'border-[var(--error)]' : 'border-[var(--border)]', numCls: soldOther > 0 ? 'text-[var(--error)]' : 'text-[var(--foreground)]', note: 'Via TicketSwap zoeklink' },
+          { label: 'Mijn shortlist', value: shortlistCount, accent: shortlistCount > 0 ? 'border-[var(--primary)]' : 'border-[var(--border)]', numCls: shortlistCount > 0 ? 'text-[var(--primary)]' : 'text-[var(--foreground)]', note: boughtCount ? `${boughtCount} tickets gekocht` : 'Klik ☆ op een feest' },
+        ];
+        const grid = document.getElementById('kpi-grid');
+        grid.replaceChildren(...kpis.map((k) => {
+          const tile = el('div', 'rounded-xl bg-[var(--card)] border p-3.5 flex flex-col gap-1 min-w-0 ' + k.accent);
+          tile.append(
+            el('span', 'text-xs text-[var(--muted-foreground)]', k.label),
+            el('span', 'text-2xl font-semibold tabular-nums leading-tight ' + k.numCls, String(k.value)),
+            el('span', 'text-xs text-[var(--muted-foreground)] truncate', k.note)
+          );
+          return tile;
+        }));
+      }
+
+      function renderHighlights() {
+        const picked = [];
+        const seenIds = new Set();
+        const add = (p) => { if (!seenIds.has(p.id)) { seenIds.add(p.id); picked.push(p); } };
+
+        // 1. User's bought / shortlisted first
+        PARTIES.filter((p) => getMyStatus(p) === 'tickets-bought').forEach(add);
+        PARTIES.filter((p) => getMyStatus(p) === 'shortlist').forEach(add);
+        // 2. Last tickets (Final Release)
+        PARTIES.filter((p) => p.ticket_status === 'last-tickets').sort((a, b) => b.attending - a.attending).forEach(add);
+        // 3. Top popular sold-out with confirmed RA Resale or TicketSwap
+        PARTIES.filter((p) => p.ticket_status === 'sold-out' && hasActiveResale(p))
+          .sort((a, b) => b.attending - a.attending).slice(0, 4).forEach(add);
+        // 4. Top popular still available
+        PARTIES.filter((p) => p.ticket_status === 'available')
+          .sort((a, b) => b.attending - a.attending).slice(0, 3).forEach(add);
+
+        const list = picked.slice(0, 9);
+        document.getElementById('highlight-count').textContent = String(list.length);
+        const box = document.getElementById('highlight-list');
+        box.replaceChildren(...list.map((p) => buildPartyCard(p, { compact: true })));
+      }
+
+      function makeTooltip(container) {
+        const tip = el('div', 'tooltip-box absolute hidden px-2.5 py-1.5 rounded-md text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shadow-md whitespace-nowrap');
+        container.append(tip);
+        return {
+          show(ev, text) {
+            tip.textContent = text;
+            tip.classList.remove('hidden');
+            const rect = container.getBoundingClientRect();
+            const x = Math.min(Math.max(ev.clientX - rect.left + 10, 4), Math.max(rect.width - tip.offsetWidth - 4, 4));
+            const y = Math.max(ev.clientY - rect.top - tip.offsetHeight - 8, 4);
+            tip.style.left = x + 'px';
+            tip.style.top = y + 'px';
+          },
+          hide() { tip.classList.add('hidden'); },
+        };
+      }
+
+      function svgEl(tag, attrs) {
+        const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+        return n;
+      }
+
+      function renderCharts() {
+        // 1. Ticket & Resale status stacked bar
+        const sBox = document.getElementById('status-chart');
+        sBox.replaceChildren();
+        const buckets = [
+          { label: 'Beschikbaar', count: PARTIES.filter((p) => p.ticket_status === 'available' || p.ticket_status === 'door-only').length, color: 'var(--success)' },
+          { label: 'Laatste tickets', count: PARTIES.filter((p) => p.ticket_status === 'last-tickets').length, color: 'var(--warning)' },
+          { label: 'Uitverkocht + Resale', count: PARTIES.filter((p) => p.ticket_status === 'sold-out' && hasActiveResale(p)).length, color: 'var(--primary)' },
+          { label: 'Uitverkocht (zoek)', count: PARTIES.filter((p) => p.ticket_status === 'sold-out' && !hasActiveResale(p)).length, color: 'var(--error)' },
+          { label: 'Check status', count: PARTIES.filter((p) => p.ticket_status === 'unknown').length, color: 'var(--chart-2)' },
+        ];
+        const total = PARTIES.length || 1;
+        const tip1 = makeTooltip(sBox);
+        const W = 460, H = 40;
+        const svg1 = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, class: 'w-full h-10 block' });
+        let x = 0;
+        buckets.filter((b) => b.count > 0).forEach((b) => {
+          const segW = (b.count / total) * W;
+          const rect = svgEl('rect', { x: x + 1, y: 2, width: Math.max(segW - 2, 4), height: H - 4, rx: 6, fill: b.color });
+          rect.addEventListener('mousemove', (ev) => tip1.show(ev, `${b.label}: ${b.count} (${Math.round(100 * b.count / total)}%)`));
+          rect.addEventListener('mouseleave', () => tip1.hide());
+          svg1.append(rect);
+          if (segW > 26) {
+            const txt = svgEl('text', { x: x + segW / 2, y: H / 2 + 4, 'text-anchor': 'middle', fill: 'var(--background)', 'font-size': 12, 'font-weight': 600, 'pointer-events': 'none' });
+            txt.textContent = String(b.count);
+            svg1.append(txt);
+          }
+          x += segW;
+        });
+        sBox.insertBefore(svg1, sBox.firstChild);
+
+        const leg = el('div', 'flex flex-wrap gap-x-4 gap-y-1.5 mt-3 text-xs text-[var(--muted-foreground)]');
+        buckets.forEach((b) => {
+          const item = el('span', 'inline-flex items-center gap-1.5 tabular-nums');
+          const sw = el('span', 'w-2.5 h-2.5 rounded-sm inline-block');
+          sw.style.background = b.color;
+          item.append(sw, document.createTextNode(`${b.label} (${b.count})`));
+          leg.append(item);
+        });
+        sBox.append(leg);
+
+        // 2. Genre horizontal bar chart (clickable to filter!)
+        const gBox = document.getElementById('genre-chart');
+        gBox.replaceChildren();
+        const counts = new Map();
+        PARTIES.forEach((p) => counts.set(p.primary_genre, (counts.get(p.primary_genre) || 0) + 1));
+        const rows = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+        const maxC = Math.max(...rows.map((r) => r[1]), 1);
+        const tip2 = makeTooltip(gBox);
+
+        const rowH = 22, gap = 6;
+        const svgH = rows.length * (rowH + gap);
+        const svgW = 500, lblW = 148, barMaxW = 300;
+        const svg2 = svgEl('svg', { viewBox: `0 0 ${svgW} ${svgH}`, class: 'w-full block', style: `height:${svgH}px` });
+        rows.forEach(([genre, cnt], i) => {
+          const y = i * (rowH + gap);
+          const isSelected = state.genres.has(genre);
+          const lbl = svgEl('text', { x: lblW - 8, y: y + 15, 'text-anchor': 'end', fill: isSelected ? 'var(--primary)' : 'var(--muted-foreground)', 'font-size': 12, 'font-weight': isSelected ? 600 : 400 });
+          lbl.textContent = genre;
+          svg2.append(lbl);
+
+          const bw = Math.max(8, (cnt / maxC) * barMaxW);
+          const rect = svgEl('rect', {
+            x: lblW, y: y + 2, width: bw, height: rowH - 4, rx: 4,
+            fill: GENRE_COLOR[genre] || 'var(--chart-1)',
+            opacity: state.genres.size > 0 && !isSelected ? 0.32 : 1,
+            class: 'genre-bar',
+          });
+          rect.addEventListener('mousemove', (ev) => tip2.show(ev, `${genre}: ${cnt} feestjes (klik om aan/uit te zetten)`));
+          rect.addEventListener('mouseleave', () => tip2.hide());
+          rect.addEventListener('click', () => {
+            if (state.genres.has(genre)) state.genres.delete(genre);
+            else state.genres.add(genre);
+            renderFilterPills();
+            renderCharts();
+            renderFiltered();
+          });
+          svg2.append(rect);
+
+          const num = svgEl('text', { x: lblW + bw + 8, y: y + 15, fill: 'var(--foreground)', 'font-size': 12, 'font-weight': 500 });
+          num.textContent = String(cnt);
+          svg2.append(num);
+        });
+        gBox.insertBefore(svg2, gBox.firstChild);
+      }
+
+      function renderFiltered() {
+        const filtered = sortParties(PARTIES.filter(matches));
+        const hasFilter = !!(state.q || state.genres.size || state.neighborhoods.size || state.session !== 'all' || state.statuses.size);
+        document.getElementById('btn-reset').classList.toggle('hidden', !hasFilter);
+        const activeSummary = [];
+        if (state.genres.size) activeSummary.push([...state.genres].join(' + '));
+        if (state.neighborhoods.size) activeSummary.push([...state.neighborhoods].join(' + '));
+        document.getElementById('filter-result-count').textContent =
+          `${filtered.length} van ${PARTIES.length} feestjes` + (activeSummary.length ? ' · ' + activeSummary.join(' · ') : '');
+
+        const availList = filtered.filter((p) => ['available', 'last-tickets', 'door-only'].includes(p.ticket_status));
+        const soldList = filtered.filter((p) => p.ticket_status === 'sold-out');
+        const checkList = filtered.filter((p) => p.ticket_status === 'unknown');
+
+        const fillCol = (listId, countId, items, emptyMsg) => {
+          document.getElementById(countId).textContent = String(items.length);
+          const box = document.getElementById(listId);
+          box.replaceChildren(...(items.length
+            ? items.map((p) => buildPartyCard(p))
+            : [el('p', 'text-xs text-[var(--muted-foreground)] m-0', emptyMsg)]));
+        };
+        fillCol('list-avail', 'col-avail-count', availList, 'Geen beschikbare feestjes voor dit filter.');
+        fillCol('list-sold', 'col-sold-count', soldList, 'Geen uitverkochte feestjes voor dit filter.');
+        fillCol('list-check', 'col-check-count', checkList, 'Geen overige feestjes voor dit filter.');
+
+        // Mobile col visibility
+        ['avail', 'sold', 'check'].forEach((c) => {
+          const col = document.getElementById('col-' + c);
+          if (state.mobileCol === 'all' || state.mobileCol === c) {
+            col.classList.remove('hidden');
+            col.classList.add('block');
+          } else {
+            col.classList.add('hidden', 'lg:block');
+          }
+        });
+
+        // Shortlist panel
+        const shortlisted = PARTIES.filter((p) => !!getMyStatus(p));
+        document.getElementById('shortlist-table-count').textContent = String(shortlisted.length);
+        const sBox = document.getElementById('shortlist-cards');
+        sBox.replaceChildren(...(shortlisted.length
+          ? shortlisted.map((p) => buildPartyCard(p, { compact: true }))
+          : [el('p', 'text-xs text-[var(--muted-foreground)] m-0 col-span-full', 'Nog geen feestjes in je shortlist. Klik op ☆ op een feestkaart om toe te voegen.')]));
+
+        // Full table
+        document.getElementById('full-table-count').textContent = String(filtered.length);
+        const tbody = document.getElementById('full-table-body');
+        if (!filtered.length) {
+          const tr = el('tr');
+          const td = el('td', 'py-3 text-[var(--muted-foreground)]', 'Geen feestjes gevonden voor dit filter.');
+          td.colSpan = 8;
+          tr.append(td);
+          tbody.replaceChildren(tr);
+          return;
+        }
+        tbody.replaceChildren(...filtered.map((p) => {
+          const tr = el('tr', 'hover:bg-[var(--background)]');
+          const tdName = el('td', 'py-2 pr-3 align-top max-w-xs break-words');
+          const link = p.event_url || p.ticket_url;
+          if (/^https?:\/\//i.test(link || '')) {
+            const a = el('a', 'text-[var(--link)] hover:underline font-medium', p.name);
+            a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            tdName.append(a);
+          } else {
+            tdName.textContent = p.name;
+          }
+          const tdLoc = el('td', 'py-2 pr-3 align-top', `${p.venue} (${p.neighborhood})`);
+          const tdDate = el('td', 'py-2 pr-3 align-top whitespace-nowrap tabular-nums text-[var(--muted-foreground)]', fmtDateShort(p));
+          const tdGenre = el('td', 'py-2 pr-3 align-top');
+          tdGenre.append(genreBadge(p.primary_genre));
+          if (p.music_tags) tdGenre.append(el('div', 'text-[var(--muted-foreground)] mt-0.5', p.music_tags));
+          const tdStatus = el('td', 'py-2 pr-3 align-top whitespace-nowrap', TICKET_LABEL[p.ticket_status] || p.ticket_status);
+          const tdResale = el('td', 'py-2 pr-3 align-top whitespace-nowrap');
+          if (/^https?:\/\//i.test(p.resale_url || '')) {
+            const ra = el('a', 'text-[var(--primary)] hover:underline', RESALE_LABEL[p.resale_status] || 'TicketSwap');
+            ra.href = p.resale_url; ra.target = '_blank'; ra.rel = 'noopener noreferrer';
+            tdResale.append(ra);
+          } else {
+            tdResale.textContent = RESALE_LABEL[p.resale_status] || '—';
+          }
+          const tdPrice = el('td', 'py-2 pr-3 align-top whitespace-nowrap tabular-nums', p.price || '—');
+          const tdSrc = el('td', 'py-2 align-top text-[var(--muted-foreground)]', p.sources || '');
+          tr.append(tdName, tdLoc, tdDate, tdGenre, tdStatus, tdResale, tdPrice, tdSrc);
+          return tr;
+        }));
+      }
+
+      function renderAll() {
+        renderHeaderAndKPIs();
+        renderHighlights();
+        renderCharts();
+        renderFiltered();
+      }
+
+      // Wire events
+      document.getElementById('filter-q').addEventListener('input', (e) => { state.q = e.target.value.trim(); renderFiltered(); });
+      document.getElementById('filter-sort').addEventListener('change', (e) => { state.sort = e.target.value; renderFiltered(); });
+      document.getElementById('btn-mobile-filters').addEventListener('click', () => {
+        document.getElementById('filter-drawer').classList.toggle('hidden');
+      });
+      document.getElementById('btn-clear-genres').addEventListener('click', () => {
+        state.genres.clear();
+        renderFilterPills();
+        renderCharts();
+        renderFiltered();
+      });
+      document.getElementById('btn-clear-nbs').addEventListener('click', () => {
+        state.neighborhoods.clear();
+        renderFilterPills();
+        renderFiltered();
+      });
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        state.q = ''; state.genres.clear(); state.neighborhoods.clear(); state.session = 'all'; state.statuses.clear(); state.sort = 'popular';
+        document.getElementById('filter-q').value = '';
+        document.getElementById('filter-sort').value = 'popular';
+        document.querySelectorAll('#session-chips button').forEach((b) => {
+          const act = b.dataset.session === 'all';
+          b.classList.toggle('chip-active', act);
+          b.classList.toggle('bg-[var(--background)]', !act);
+          b.classList.toggle('text-[var(--muted-foreground)]', !act);
+        });
+        document.querySelectorAll('#status-chips button').forEach((b) => {
+          b.classList.remove('chip-active');
+          b.classList.add('bg-[var(--background)]', 'text-[var(--muted-foreground)]');
+        });
+        renderFilterPills();
+        renderCharts();
+        renderFiltered();
+      });
+
+      document.querySelectorAll('#session-chips button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.session = btn.dataset.session;
+          document.querySelectorAll('#session-chips button').forEach((b) => {
+            b.classList.toggle('chip-active', b === btn);
+            b.classList.toggle('bg-[var(--background)]', b !== btn);
+            b.classList.toggle('text-[var(--muted-foreground)]', b !== btn);
+          });
+          renderFilterPills();
+          renderFiltered();
+        });
+      });
+
+      document.querySelectorAll('#status-chips button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const st = btn.dataset.status;
+          if (state.statuses.has(st)) state.statuses.delete(st);
+          else state.statuses.add(st);
+          const act = state.statuses.has(st);
+          btn.classList.toggle('chip-active', act);
+          btn.classList.toggle('bg-[var(--background)]', !act);
+          btn.classList.toggle('text-[var(--muted-foreground)]', !act);
+          renderFilterPills();
+          renderFiltered();
+        });
+      });
+
+      document.querySelectorAll('#mobile-col-tabs button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mobileCol = btn.dataset.col;
+          document.querySelectorAll('#mobile-col-tabs button').forEach((b) => {
+            b.classList.toggle('chip-active', b === btn);
+            b.classList.toggle('bg-[var(--card)]', b !== btn);
+            b.classList.toggle('text-[var(--muted-foreground)]', b !== btn);
+          });
+          renderFiltered();
+        });
+      });
+
+      document.getElementById('btn-copy-shortlist').addEventListener('click', () => {
+        const items = PARTIES.filter((p) => !!getMyStatus(p));
+        if (!items.length) return;
+        const text = 'Amsterdam NYE 2026/2027 Shortlist:\n' + items.map((p) => {
+          const st = getMyStatus(p) === 'tickets-bought' ? '[GEKOCHT]' : '[SHORTLIST]';
+          const tix = TICKET_LABEL[p.ticket_status] || p.ticket_status;
+          return `${st} ${p.name} @ ${p.venue} (${fmtDateShort(p)}) — ${p.primary_genre} | ${tix}${p.price ? ' | ' + p.price : ''}\n  ${p.ticket_url || p.event_url}`;
+        }).join('\n');
+        navigator.clipboard?.writeText(text).then(() => {
+          const btn = document.getElementById('btn-copy-shortlist');
+          const orig = btn.textContent;
+          btn.textContent = 'Gekopieerd ✓';
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+      });
+
+      // =========================================================================
+      // DUAL-MODE 36s DJ VIBE MINI-MIX ENGINE (3 x 12s + 2.5s equal-power crossfade)
+      // 1) Real 3-track overlapping crossfaded iTunes DJ previews (local browser)
+      // 2) Seamless 18-profile Studio Web Audio API Synth Mini-Mix (CSP fallback)
+      // =========================================================================
+      const VIBE = (function () {
+        const SEG_DUR = 12.0;    // 3 tracks x 12s = 36s DJ mini-mix
+        const TOTAL_DUR = 36.0;
+        const XFADE_DUR = 2.5;   // 2.5s overlapping equal-power DJ crossfade
+        let currentParty = null;
+        let playing = false;
+        let mode = 'real'; // 'real' or 'synth'
+        let cspBlockedReal = false;
+        let volume = 0.75;
+        let elapsed = 0;
+        let activeSeg = 0;
+        let rafId = null;
+        let lastTick = 0;
+
+        // Dual HTML5 audio decks for true overlapping DJ crossfading
+        const deckA = new Audio();
+        const deckB = new Audio();
+        deckA.preload = 'auto';
+        deckB.preload = 'auto';
+        let activeDeck = deckA;
+        let standbyDeck = deckB;
+        let realLoadTimer = null;
+        let preloadedSeg = -1;
+        let xfadeState = null; // { fromDeck, toDeck, targetSeg, startMs, durMs }
+
+        // Web Audio API procedural synthesizer + live FFT visualizer
+        let ctx = null;
+        let masterGain = null;
+        let masterFilter = null;
+        let analyser = null;
+        let noiseBuf = null;
+        let synthTimer = null;
+        let synthStep = 0;
+        let freqData = null;
+
+        function ensureCtx() {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            ctx = new AC();
+            masterFilter = ctx.createBiquadFilter();
+            masterFilter.type = 'lowpass';
+            masterFilter.frequency.value = 18000;
+            masterFilter.Q.value = 1.2;
+
+            const comp = ctx.createDynamicsCompressor();
+            comp.threshold.value = -14;
+            comp.knee.value = 18;
+            comp.ratio.value = 4;
+            comp.attack.value = 0.004;
+            comp.release.value = 0.14;
+
+            masterGain = ctx.createGain();
+            masterGain.gain.value = volume * 0.75;
+
+            analyser = ctx.createAnalyser();
+            analyser.fftSize = 64;
+            freqData = new Uint8Array(analyser.frequencyBinCount);
+
+            masterFilter.connect(comp);
+            comp.connect(masterGain);
+            masterGain.connect(analyser);
+            analyser.connect(ctx.destination);
+
+            // Pre-generate crisp white noise buffer for hats/claps/snares/risers
+            const len = ctx.sampleRate * 1.5;
+            noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+            const ch = noiseBuf.getChannelData(0);
+            for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+          }
+          if (ctx.state === 'suspended') ctx.resume();
+        }
+
+        function midiToHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+        function makeDistortionCurve(amount) {
+          const n = 256, curve = new Float32Array(n);
+          for (let i = 0; i < n; i++) {
+            const x = (i * 2) / n - 1;
+            curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+          }
+          return curve;
+        }
+
+        function playKick(t, hard, decay) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(hard ? 185 : 148, t);
+          osc.frequency.exponentialRampToValueAtTime(hard ? 38 : 44, t + (hard ? 0.065 : 0.055));
+          g.gain.setValueAtTime(hard ? 0.95 : 0.85, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + (decay || (hard ? 0.34 : 0.24)));
+          if (hard) {
+            const sh = ctx.createWaveShaper();
+            sh.curve = makeDistortionCurve(28);
+            osc.connect(sh); sh.connect(g);
+          } else {
+            osc.connect(g);
+          }
+          g.connect(masterFilter);
+          osc.start(t); osc.stop(t + 0.38);
+        }
+
+        function playHat(t, open, vol) {
+          const src = ctx.createBufferSource();
+          src.buffer = noiseBuf;
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = open ? 7200 : 9200;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(vol || (open ? 0.16 : 0.11), t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + (open ? 0.19 : 0.038));
+          src.connect(hp); hp.connect(g); g.connect(masterFilter);
+          src.start(t); src.stop(t + (open ? 0.21 : 0.05));
+        }
+
+        function playSnare(t, gated, vol) {
+          const src = ctx.createBufferSource();
+          src.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = gated ? 1400 : 1900;
+          bp.Q.value = 0.9;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(vol || 0.28, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + (gated ? 0.24 : 0.13));
+          src.connect(bp); bp.connect(g); g.connect(masterFilter);
+          src.start(t); src.stop(t + (gated ? 0.26 : 0.15));
+
+          const body = ctx.createOscillator();
+          const bg = ctx.createGain();
+          body.type = 'triangle';
+          body.frequency.setValueAtTime(195, t);
+          body.frequency.exponentialRampToValueAtTime(95, t + 0.07);
+          bg.gain.setValueAtTime((vol || 0.28) * 0.65, t);
+          bg.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+          body.connect(bg); bg.connect(masterFilter);
+          body.start(t); body.stop(t + 0.1);
+        }
+
+        function playRim(t, freq) {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq || 460, t);
+          osc.frequency.exponentialRampToValueAtTime(190, t + 0.03);
+          g.gain.setValueAtTime(0.28, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          osc.connect(g); g.connect(masterFilter);
+          osc.start(t); osc.stop(t + 0.05);
+        }
+
+        function playBass(t, midi, dur, type, cutoff, glideTo) {
+          const osc = ctx.createOscillator();
+          const flt = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = type || 'sawtooth';
+          osc.frequency.setValueAtTime(midiToHz(midi), t);
+          if (glideTo) osc.frequency.exponentialRampToValueAtTime(midiToHz(glideTo), t + dur * 0.65);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime((cutoff || 520) * 1.9, t);
+          flt.frequency.exponentialRampToValueAtTime(cutoff || 260, t + dur);
+          flt.Q.value = type === 'sawtooth' ? 4.5 : 1.5;
+          g.gain.setValueAtTime(0.32, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(flt); flt.connect(g); g.connect(masterFilter);
+          osc.start(t); osc.stop(t + dur + 0.02);
+        }
+
+        function playChord(t, midis, dur, type, cutoff, vol) {
+          const flt = ctx.createBiquadFilter();
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(cutoff || 2100, t);
+          flt.frequency.exponentialRampToValueAtTime(Math.max(400, (cutoff || 2100) * 0.45), t + dur);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(vol || 0.13, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          flt.connect(g); g.connect(masterFilter);
+          midis.forEach((m, idx) => {
+            const osc = ctx.createOscillator();
+            osc.type = type || 'triangle';
+            osc.frequency.setValueAtTime(midiToHz(m), t);
+            osc.detune.value = (idx % 2 ? 6 : -6);
+            osc.connect(flt);
+            osc.start(t); osc.stop(t + dur + 0.03);
+          });
+        }
+
+        function playLead(t, midi, dur, type, vol) {
+          const osc = ctx.createOscillator();
+          const flt = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = type || 'sawtooth';
+          osc.frequency.setValueAtTime(midiToHz(midi), t);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(3400, t);
+          flt.frequency.exponentialRampToValueAtTime(900, t + dur);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(vol || 0.14, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(flt); flt.connect(g); g.connect(masterFilter);
+          osc.start(t); osc.stop(t + dur + 0.02);
+        }
+
+        function startSynthLoop(p) {
+          stopSynthLoop();
+          ensureCtx();
+          const a = p.audio || { engine: 'groovy-house', bpm: 126, keyOffset: 0, seed: 1 };
+          const eng = a.engine;
+          const bpm = Math.max(88, Math.min(162, a.bpm || 126));
+          const stepMs = (60000 / bpm) / 4; // 16th note
+          const root = 45 + (a.keyOffset || 0); // A2..G3 area
+          const seed = a.seed || 7;
+          synthStep = 0;
+
+          // Musical scales & chord progressions by vibe engine
+          const isMinor = !['90s-00s-party', 'disco-funk', 'retro-50s-60s', 'vocal-club-house'].includes(eng);
+          const scale = isMinor ? [0, 2, 3, 5, 7, 8, 10, 12] : [0, 2, 4, 5, 7, 9, 11, 12];
+          const prog = isMinor
+            ? [[0, 3, 7, 10], [5, 8, 12, 15], [3, 7, 10, 14], [7, 10, 14, 17]]
+            : [[0, 4, 7, 11], [5, 9, 12, 16], [9, 12, 16, 19], [7, 11, 14, 17]];
+
+          const tick = () => {
+            if (!playing || mode !== 'synth') return;
+            const t = ctx.currentTime + 0.02;
+            const s16 = synthStep % 16;
+            const bar = Math.floor(synthStep / 16) % 4;
+            const chord = prog[bar].map((iv) => root + 12 + iv);
+            const bassRoot = root + prog[bar][0] - 12;
+
+            // 3-segment 36s DJ mini-mix arc with smooth filter sweeps at transitions (last 2.5s of each segment)
+            const seg = Math.min(2, Math.floor(elapsed / SEG_DUR));
+            const segPos = elapsed - seg * SEG_DUR;
+            const inBlend = segPos >= (SEG_DUR - XFADE_DUR);
+            let targetCutoff = 16000;
+            if (seg === 0) {
+              targetCutoff = inBlend ? 2200 + ((segPos - (SEG_DUR - XFADE_DUR)) / XFADE_DUR) * 9500 : 1200 + (segPos / SEG_DUR) * 7000;
+            } else if (seg === 1) {
+              targetCutoff = inBlend ? 11000 - ((segPos - (SEG_DUR - XFADE_DUR)) / XFADE_DUR) * 7500 : 11500;
+            } else {
+              targetCutoff = inBlend ? 18000 - ((segPos - (SEG_DUR - XFADE_DUR)) / XFADE_DUR) * 14000 : 18500;
+            }
+            masterFilter.frequency.setTargetAtTime(targetCutoff, t, 0.08);
+
+            if (eng === 'hard-techno') {
+              if (s16 % 4 === 0) playKick(t, true, 0.34);
+              if (s16 % 4 === 2) { playHat(t, true, 0.16); playBass(t, bassRoot, 0.16, 'sawtooth', 320); }
+              if (s16 === 4 || s16 === 12) playSnare(t, false, 0.24);
+              if (seg >= 1 && (s16 === 0 || s16 === 3 || s16 === 6 || s16 === 10 || s16 === 14)) {
+                const note = root + 12 + scale[(s16 + seed) % 5];
+                playLead(t, note, 0.11, 'sawtooth', seg === 2 ? 0.16 : 0.1);
+              }
+              if (seg === 2 && s16 % 2 === 1) playHat(t, false, 0.12);
+            } else if (eng === 'underground-techno') {
+              if (s16 % 4 === 0) playKick(t, false, 0.28);
+              if (s16 % 4 === 2) playHat(t, true, 0.13);
+              if (s16 % 2 === 1) playHat(t, false, 0.08);
+              if ([2, 5, 10, 14].includes(s16)) playBass(t, bassRoot + (s16 === 14 ? 2 : 0), 0.14, 'sawtooth', 420);
+              if (seg >= 1 && (s16 === 0 || s16 === 6 || (seg === 2 && s16 === 11))) {
+                playChord(t, chord.slice(0, 3), 0.26, 'sawtooth', 1200, 0.11);
+              }
+            } else if (eng === 'trance-hardhouse') {
+              if (s16 % 4 === 0) playKick(t, true, 0.24);
+              if (s16 % 4 === 2) { playBass(t, bassRoot, 0.13, 'sawtooth', 780); playHat(t, true, 0.14); }
+              if (s16 === 4 || s16 === 12) playSnare(t, false, 0.22);
+              if (seg >= 1) {
+                const arpNote = chord[(s16 + seed) % chord.length] + (seg === 2 && s16 % 4 === 0 ? 12 : 0);
+                playLead(t, arpNote, 0.11, 'sawtooth', 0.13);
+              }
+            } else if (eng === 'latin-dembow') {
+              // Authentic dembow / reggaeton pattern: kick 0,4,8,12 + snare 3,6,11,14
+              if (s16 % 4 === 0) playKick(t, false, 0.22);
+              if ([3, 6, 11, 14].includes(s16)) { playSnare(t, false, 0.26); playRim(t, 520); }
+              if (s16 % 2 === 0) playHat(t, false, 0.07);
+              if ([0, 3, 8, 11].includes(s16)) playBass(t, bassRoot, 0.22, 'sine', 340);
+              if (seg >= 1 && [0, 6, 12].includes(s16)) playChord(t, chord, 0.24, 'triangle', 2200, 0.14);
+              if (seg === 2 && [0, 3, 6, 8, 10, 14].includes(s16)) {
+                playLead(t, root + 24 + scale[(s16 + seed) % 6], 0.14, 'triangle', 0.15);
+              }
+            } else if (eng === 'hiphop-rnb') {
+              // Bouncy 808 hip-hop / R&B pocket
+              if ([0, 7, 10].includes(s16)) playKick(t, false, 0.32);
+              if (s16 === 4 || s16 === 12) playSnare(t, false, 0.30);
+              if (s16 % 2 === 0 || (seg === 2 && s16 >= 12)) playHat(t, s16 === 14, 0.10);
+              if ([0, 7, 10].includes(s16)) playBass(t, bassRoot, 0.36, 'sine', 240, s16 === 10 ? bassRoot + 5 : null);
+              if (seg >= 1 && (s16 === 0 || s16 === 10)) playChord(t, chord, 0.55, 'sine', 1600, 0.14);
+              if (seg === 2 && [2, 6, 9, 14].includes(s16)) playLead(t, root + 24 + scale[(s16 + seed) % 5], 0.18, 'triangle', 0.11);
+            } else if (eng === 'afro-amapiano') {
+              // Afrobeats + Amapiano log drum groove
+              if ([0, 6, 8, 14].includes(s16)) playKick(t, false, 0.24);
+              if ([3, 11].includes(s16)) playRim(t, 420);
+              if (s16 % 2 === 1) playHat(t, false, 0.08);
+              if (seg >= 1 && [2, 6, 10, 13, 15].includes(s16)) {
+                playBass(t, bassRoot + (s16 === 13 ? 7 : 0), 0.16, 'triangle', 460, bassRoot - 5);
+              }
+              if (s16 === 0 || s16 === 6) playChord(t, chord, 0.42, 'sine', 1800, 0.13);
+              if (seg === 2 && [0, 3, 6, 10, 12].includes(s16)) playLead(t, root + 24 + scale[(s16 + seed) % 6], 0.15, 'triangle', 0.12);
+            } else if (eng === '80s-retro' || eng === 'wave-indie') {
+              if (s16 % 4 === 0) playKick(t, false, 0.25);
+              if (s16 === 4 || s16 === 12) playSnare(t, true, 0.28);
+              if (s16 % 2 === 0) playBass(t, bassRoot + (s16 % 4 === 2 ? 12 : 0), 0.14, 'sawtooth', 720);
+              if (s16 % 2 === 1) playHat(t, s16 === 14, 0.09);
+              if (seg >= 1 && (s16 === 0 || s16 === 6 || s16 === 12)) playChord(t, chord, 0.34, 'sawtooth', 2400, 0.11);
+              if (seg === 2 && [0, 2, 4, 7, 8, 11, 14].includes(s16)) playLead(t, root + 24 + scale[(s16 + seed) % 7], 0.16, 'square', 0.09);
+            } else if (eng === 'disco-funk' || eng === 'retro-50s-60s') {
+              if (s16 % 4 === 0) playKick(t, false, 0.22);
+              if (s16 === 4 || s16 === 12) playSnare(t, false, 0.25);
+              if (s16 % 4 === 2) playHat(t, true, 0.14); else if (s16 % 2 === 1) playHat(t, false, 0.08);
+              if ([0, 2, 3, 6, 8, 10, 14].includes(s16)) {
+                playBass(t, bassRoot + (s16 % 4 === 2 ? 12 : 0), 0.13, 'triangle', 880);
+              }
+              if (seg >= 1 && [2, 6, 10, 14].includes(s16)) playChord(t, chord, 0.16, 'sawtooth', 2900, 0.11);
+              if (seg === 2 && (s16 === 0 || s16 === 8)) playChord(t, chord.map((m) => m + 12), 0.45, 'triangle', 3200, 0.10);
+            } else if (eng === 'jazz-live' || eng === 'ecstatic-organic') {
+              if (s16 === 0 || s16 === 10) playKick(t, false, 0.26);
+              if (s16 % 4 === 0 || s16 % 4 === 3) playHat(t, s16 % 8 === 4, 0.09);
+              if (eng === 'ecstatic-organic' && [3, 6, 11, 14].includes(s16)) playRim(t, 340);
+              if ([0, 4, 8, 12].includes(s16)) playBass(t, bassRoot + scale[s16 / 4], 0.34, 'sine', 360);
+              if (s16 === 0 || s16 === 6 || (seg >= 1 && s16 === 12)) playChord(t, chord, 0.55, 'sine', 1500, 0.14);
+              if (seg === 2 && [2, 5, 9, 13].includes(s16)) playLead(t, root + 24 + scale[(s16 + seed) % 7], 0.26, 'sine', 0.13);
+            } else if (eng === 'melodic-house') {
+              if (s16 % 4 === 0) playKick(t, false, 0.26);
+              if (s16 % 4 === 2) playHat(t, true, 0.12);
+              if (s16 === 4 || s16 === 12) playSnare(t, false, 0.17);
+              if ([0, 3, 6, 8, 11, 14].includes(s16)) playBass(t, bassRoot, 0.16, 'sawtooth', 480);
+              if (s16 === 0) playChord(t, chord, 0.95, 'sawtooth', 1600, 0.10);
+              if (seg >= 1) {
+                const arp = chord[(s16 + seed) % chord.length] + (seg === 2 && s16 % 3 === 0 ? 12 : 0);
+                playLead(t, arp, 0.14, 'triangle', seg === 2 ? 0.14 : 0.09);
+              }
+            } else {
+              // Groovy House / Minimal Tech House / Vocal Club House / 90s-00s Party / Eclectic Club
+              if (s16 % 4 === 0) playKick(t, false, 0.24);
+              if (s16 === 4 || s16 === 12) playSnare(t, false, 0.23);
+              if (s16 % 4 === 2) playHat(t, true, 0.14); else if (s16 % 2 === 1) playHat(t, false, 0.07);
+              const bassPat = eng === 'minimal-tech-house' ? [0, 3, 6, 10, 14] : [0, 2, 6, 8, 10, 14];
+              if (bassPat.includes(s16)) playBass(t, bassRoot + (s16 === 14 ? 7 : 0), 0.15, 'sawtooth', 620);
+              if (seg >= 1 && [0, 3, 6, 12].includes(s16)) playChord(t, chord, 0.22, 'triangle', 2400, 0.13);
+              if (seg === 2 && [0, 3, 6, 8, 11, 14].includes(s16)) {
+                playLead(t, root + 24 + scale[(s16 + seed) % 6], 0.14, 'sawtooth', 0.12);
+              }
+            }
+            synthStep++;
+          };
+          tick();
+          synthTimer = setInterval(tick, stepMs);
+        }
+
+        function stopSynthLoop() {
+          if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+        }
+
+        function stopRealDecks() {
+          if (realLoadTimer) { clearTimeout(realLoadTimer); realLoadTimer = null; }
+          xfadeState = null;
+          preloadedSeg = -1;
+          [deckA, deckB].forEach((d) => {
+            d.oncanplay = null;
+            d.onerror = null;
+            try { d.pause(); d.currentTime = 0; } catch (_) {}
+          });
+        }
+
+        function fallbackToSynth(reason) {
+          cspBlockedReal = true;
+          mode = 'synth';
+          stopRealDecks();
+          if (playing && currentParty) {
+            startSynthLoop(currentParty);
+          }
+          const n = document.getElementById('dock-notice');
+          if (n) {
+            n.textContent = reason || 'Synth Vibe actief (externe audio wordt in dit voorbeeldvenster geblokkeerd door CSP — open dashboard.html lokaal in je browser voor de echte 3-track DJ-mix!).';
+            n.classList.remove('hidden');
+          }
+          updateDockUI();
+        }
+
+        function cueStandbyTrack(segIdx) {
+          if (!currentParty || !currentParty.audio || mode !== 'real') return;
+          const tracks = currentParty.audio.tracks || [];
+          if (!tracks.length) return;
+          const tr = tracks[segIdx % tracks.length];
+          if (!tr || !tr.previewUrl || preloadedSeg === segIdx) return;
+          preloadedSeg = segIdx;
+          const startAt = [5, 8, 10][segIdx % 3];
+          standbyDeck.oncanplay = () => {
+            standbyDeck.oncanplay = null;
+            try { if (standbyDeck.duration > startAt + SEG_DUR + 1) standbyDeck.currentTime = startAt; } catch (_) {}
+          };
+          standbyDeck.onerror = null;
+          standbyDeck.src = tr.previewUrl;
+          standbyDeck.volume = 0;
+          standbyDeck.load();
+        }
+
+        function beginCrossfadeTo(targetSeg) {
+          if (!currentParty || !currentParty.audio || mode !== 'real') return;
+          if (xfadeState && xfadeState.targetSeg === targetSeg) return;
+          const tracks = currentParty.audio.tracks || [];
+          if (!tracks.length) return;
+          const tr = tracks[targetSeg % tracks.length];
+          if (!tr || !tr.previewUrl) return;
+
+          const fromDeck = activeDeck;
+          const toDeck = standbyDeck;
+          const startAt = [5, 8, 10][targetSeg % 3];
+
+          const launchFade = () => {
+            if (!playing || mode !== 'real') return;
+            try {
+              if (toDeck.currentTime < 1 && toDeck.duration > startAt + SEG_DUR + 1) {
+                toDeck.currentTime = startAt;
+              }
+            } catch (_) {}
+            toDeck.volume = 0.001;
+            toDeck.play().then(() => {
+              xfadeState = {
+                fromDeck,
+                toDeck,
+                targetSeg,
+                startMs: performance.now(),
+                durMs: XFADE_DUR * 1000,
+              };
+              updateDockUI();
+            }).catch(() => {
+              // If overlap play fails, hard-cut gracefully on segment boundary
+              xfadeState = null;
+            });
+          };
+
+          if (preloadedSeg === targetSeg && toDeck.readyState >= 2) {
+            launchFade();
+          } else {
+            preloadedSeg = targetSeg;
+            toDeck.src = tr.previewUrl;
+            toDeck.volume = 0;
+            toDeck.oncanplay = () => { toDeck.oncanplay = null; launchFade(); };
+            toDeck.load();
+          }
+        }
+
+        function playRealSegmentImmediate(segIdx) {
+          if (!currentParty || !currentParty.audio) return;
+          const tracks = currentParty.audio.tracks || [];
+          if (!tracks.length) { fallbackToSynth('Geen losse preview-track gevonden; Synth Vibe actief.'); return; }
+          const tr = tracks[segIdx % tracks.length];
+          if (!tr || !tr.previewUrl) { fallbackToSynth(); return; }
+
+          const prevDeck = activeDeck;
+          const nextDeck = standbyDeck;
+          activeDeck = nextDeck;
+          standbyDeck = prevDeck;
+          xfadeState = null;
+          preloadedSeg = -1;
+
+          nextDeck.src = tr.previewUrl;
+          nextDeck.volume = 0.01;
+          const startAt = [5, 8, 10][segIdx % 3];
+
+          let settled = false;
+          if (realLoadTimer) clearTimeout(realLoadTimer);
+          realLoadTimer = setTimeout(() => {
+            if (!settled && playing && mode === 'real') {
+              fallbackToSynth();
+            }
+          }, 2800);
+
+          nextDeck.onerror = () => {
+            if (playing && mode === 'real') fallbackToSynth();
+          };
+          nextDeck.oncanplay = () => {
+            if (settled || !playing || mode !== 'real') return;
+            settled = true;
+            nextDeck.oncanplay = null;
+            if (realLoadTimer) { clearTimeout(realLoadTimer); realLoadTimer = null; }
+            try { if (nextDeck.duration > startAt + SEG_DUR + 1) nextDeck.currentTime = startAt; } catch (_) {}
+            nextDeck.play().then(() => {
+              // Quick 500ms equal-power fade-in & cut previous deck cleanly
+              const t0 = performance.now();
+              const fadeIn = (now) => {
+                if (!playing || mode !== 'real') return;
+                const k = Math.min(1, (now - t0) / 500);
+                nextDeck.volume = Math.max(0, Math.min(1, Math.sin(k * Math.PI / 2) * volume));
+                prevDeck.volume = Math.max(0, Math.min(1, Math.cos(k * Math.PI / 2) * volume));
+                if (k < 1) requestAnimationFrame(fadeIn);
+                else { try { prevDeck.pause(); } catch (_) {} }
+              };
+              requestAnimationFrame(fadeIn);
+            }).catch(() => {
+              fallbackToSynth();
+            });
+          };
+          nextDeck.load();
+        }
+
+        function drawVisualizer() {
+          const canvas = document.getElementById('dock-viz');
+          if (!canvas) return;
+          const c = canvas.getContext('2d');
+          const W = canvas.width, H = canvas.height;
+          c.clearRect(0, 0, W, H);
+          const cs = getComputedStyle(document.documentElement);
+          const col = cs.getPropertyValue('--primary').trim() || '#6366f1';
+          const col2 = cs.getPropertyValue('--chart-2').trim() || '#0ea5e9';
+          const bars = 16;
+          const bw = (W - (bars + 1) * 2) / bars;
+
+          if (playing && mode === 'synth' && analyser && freqData) {
+            analyser.getByteFrequencyData(freqData);
+            for (let i = 0; i < bars; i++) {
+              const v = (freqData[i] || 0) / 255;
+              const bh = Math.max(3, v * (H - 4));
+              c.fillStyle = i % 2 ? col : col2;
+              c.fillRect(2 + i * (bw + 2), H - bh - 2, bw, bh);
+            }
+          } else if (playing) {
+            const bpm = (currentParty && currentParty.audio && currentParty.audio.bpm) || 124;
+            const phase = (performance.now() / 1000) * (bpm / 60) * Math.PI * 2;
+            for (let i = 0; i < bars; i++) {
+              const beat = 0.5 + 0.5 * Math.sin(phase + i * 0.55);
+              const wave = 0.4 + 0.6 * Math.abs(Math.sin(phase * 0.5 + i * 0.9));
+              const bh = Math.max(3, beat * wave * (H - 4));
+              c.fillStyle = i % 2 ? col : col2;
+              c.fillRect(2 + i * (bw + 2), H - bh - 2, bw, bh);
+            }
+          } else {
+            c.fillStyle = cs.getPropertyValue('--border').trim() || '#475569';
+            for (let i = 0; i < bars; i++) c.fillRect(2 + i * (bw + 2), H - 5, bw, 3);
+          }
+        }
+
+        function loop(now) {
+          if (!playing) { drawVisualizer(); return; }
+          if (!lastTick) lastTick = now;
+          const dt = (now - lastTick) / 1000;
+          lastTick = now;
+          elapsed += dt;
+
+          // Drive active equal-power DJ crossfade smoothly every animation frame
+          if (xfadeState && mode === 'real') {
+            const k = Math.min(1, (now - xfadeState.startMs) / xfadeState.durMs);
+            xfadeState.fromDeck.volume = Math.max(0, Math.min(1, Math.cos(k * Math.PI / 2) * volume));
+            xfadeState.toDeck.volume = Math.max(0, Math.min(1, Math.sin(k * Math.PI / 2) * volume));
+            if (k >= 1) {
+              try { xfadeState.fromDeck.pause(); xfadeState.fromDeck.currentTime = 0; } catch (_) {}
+              activeDeck = xfadeState.toDeck;
+              standbyDeck = xfadeState.fromDeck;
+              xfadeState = null;
+              preloadedSeg = -1;
+              updateDockUI();
+            }
+          }
+
+          if (elapsed >= TOTAL_DUR) {
+            elapsed = 0;
+            activeSeg = 0;
+            if (mode === 'real' && !xfadeState) {
+              // If crossfade already finished into seg 0, just keep rolling; otherwise trigger
+              if (preloadedSeg !== 0) playRealSegmentImmediate(0);
+            }
+            updateDockUI();
+          } else {
+            const newSeg = Math.min(2, Math.floor(elapsed / SEG_DUR));
+            const segPos = elapsed - newSeg * SEG_DUR;
+            const nextSeg = (newSeg + 1) % 3;
+
+            // Pre-cue next track 5 seconds before transition so zero buffering hiccups!
+            if (mode === 'real' && segPos >= SEG_DUR - 5.5 && !xfadeState && preloadedSeg !== nextSeg) {
+              cueStandbyTrack(nextSeg);
+            }
+            // Start true 2.5s overlapping equal-power crossfade BEFORE current segment ends!
+            if (mode === 'real' && segPos >= SEG_DUR - XFADE_DUR && !xfadeState) {
+              beginCrossfadeTo(nextSeg);
+            }
+
+            if (newSeg !== activeSeg) {
+              activeSeg = newSeg;
+              if (mode === 'real' && !xfadeState && activeDeck.paused) {
+                playRealSegmentImmediate(activeSeg);
+              }
+              updateDockUI();
+            }
+          }
+          updateProgressOnly();
+          drawVisualizer();
+          rafId = requestAnimationFrame(loop);
+        }
+
+        function updateProgressOnly() {
+          const sec = Math.floor(elapsed);
+          const timeEl = document.getElementById('dock-time');
+          if (timeEl) timeEl.textContent = `0:${String(sec).padStart(2, '0')} / 0:${String(Math.floor(TOTAL_DUR)).padStart(2, '0')}`;
+          const segs = document.querySelectorAll('#dock-segments .seg-fill');
+          segs.forEach((bar, i) => {
+            const segElapsed = Math.max(0, Math.min(SEG_DUR, elapsed - i * SEG_DUR));
+            bar.style.width = ((segElapsed / SEG_DUR) * 100).toFixed(1) + '%';
+          });
+        }
+
+        function updateDockUI() {
+          const dock = document.getElementById('vibe-dock');
+          if (!currentParty) {
+            dock.classList.add('hidden');
+            document.body.classList.remove('has-player');
+            return;
+          }
+          dock.classList.remove('hidden');
+          document.body.classList.add('has-player');
+
+          const a = currentParty.audio || { bpm: 124, vibeLabel: currentParty.primary_genre, tracks: [] };
+          document.getElementById('dock-play').textContent = playing ? '❚❚' : '▶';
+          document.getElementById('dock-title').textContent = `${currentParty.name} @ ${currentParty.venue}`;
+          document.getElementById('dock-sub').textContent = `${a.bpm} BPM · ${a.vibeLabel} · ${currentParty.primary_genre}`;
+          document.getElementById('dock-mode').textContent = mode === 'real' ? '🎧 Echte Tracks' : '🎹 Synth Vibe';
+
+          const scQ = encodeURIComponent((currentParty.lineup || currentParty.name) + ' DJ set');
+          document.getElementById('dock-sc').href = 'https://soundcloud.com/search/sets?q=' + scQ;
+
+          const tracks = a.tracks || [];
+          const segLabels = [0, 1, 2].map((i) => {
+            if (mode === 'real' && tracks[i]) return `${tracks[i].artist} — ${tracks[i].track}`;
+            const phaseNames = ['1. Intro & Groove', '2. Chords & Hook', '3. Peak-Time Drop'];
+            return tracks[i] ? `${phaseNames[i]} (${tracks[i].artist} vibe)` : phaseNames[i];
+          });
+          if (xfadeState && tracks[xfadeState.targetSeg]) {
+            document.getElementById('dock-track-now').textContent =
+              `${segLabels[activeSeg]}  ⇄  mixt naar ${tracks[xfadeState.targetSeg].artist}`;
+          } else {
+            document.getElementById('dock-track-now').textContent = segLabels[activeSeg] || '';
+          }
+
+          const segBox = document.getElementById('dock-segments');
+          segBox.replaceChildren(...[0, 1, 2].map((i) => {
+            const btn = el('button', 'relative h-5 rounded overflow-hidden border text-left px-1.5 text-[11px] truncate cursor-pointer ' + (
+              i === activeSeg ? 'border-[var(--primary)] bg-[var(--background)] text-[var(--foreground)] font-medium' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'
+            ));
+            const fill = el('span', 'seg-fill absolute left-0 top-0 bottom-0 bg-[var(--primary)] opacity-20 pointer-events-none');
+            const segElapsed = Math.max(0, Math.min(SEG_DUR, elapsed - i * SEG_DUR));
+            fill.style.width = ((segElapsed / SEG_DUR) * 100).toFixed(1) + '%';
+            const lbl = el('span', 'relative z-10', tracks[i] ? `${i + 1}. ${tracks[i].artist}` : ['1. Intro', '2. Groove', '3. Drop'][i]);
+            btn.append(fill, lbl);
+            btn.title = segLabels[i];
+            btn.addEventListener('click', () => {
+              elapsed = i * SEG_DUR;
+              activeSeg = i;
+              if (playing && mode === 'real') playRealSegmentImmediate(i);
+              updateDockUI();
+            });
+            return btn;
+          }));
+        }
+
+        function startParty(p) {
+          stopRealDecks();
+          stopSynthLoop();
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          currentParty = p;
+          playing = true;
+          elapsed = 0;
+          activeSeg = 0;
+          lastTick = 0;
+          if (cspBlockedReal) mode = 'synth';
+
+          if (mode === 'real') {
+            playRealSegmentImmediate(0);
+          } else {
+            startSynthLoop(p);
+          }
+          updateDockUI();
+          renderHighlights();
+          renderFiltered();
+          rafId = requestAnimationFrame(loop);
+        }
+
+        function pause() {
+          playing = false;
+          stopRealDecks();
+          stopSynthLoop();
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          updateDockUI();
+          renderHighlights();
+          renderFiltered();
+        }
+
+        function close() {
+          pause();
+          currentParty = null;
+          updateDockUI();
+        }
+
+        function stepParty(dir) {
+          const list = sortParties(PARTIES.filter(matches)).filter((p) => p.audio);
+          if (!list.length) return;
+          const idx = currentParty ? list.findIndex((p) => p.id === currentParty.id) : -1;
+          const next = list[(idx + dir + list.length) % list.length];
+          startParty(next);
+        }
+
+        // Wire dock buttons
+        document.getElementById('dock-play').addEventListener('click', () => {
+          if (!currentParty) return;
+          if (playing) pause();
+          else startParty(currentParty);
+        });
+        document.getElementById('dock-prev').addEventListener('click', () => stepParty(-1));
+        document.getElementById('dock-next').addEventListener('click', () => stepParty(1));
+        document.getElementById('dock-close').addEventListener('click', close);
+        document.getElementById('dock-close-m').addEventListener('click', close);
+        document.getElementById('dock-vol').addEventListener('input', (e) => {
+          volume = parseFloat(e.target.value);
+          activeDeck.volume = volume;
+          if (masterGain) masterGain.gain.value = volume * 0.75;
+        });
+        document.getElementById('dock-mode').addEventListener('click', () => {
+          mode = mode === 'real' ? 'synth' : 'real';
+          if (mode === 'real') cspBlockedReal = false;
+          document.getElementById('dock-notice').classList.add('hidden');
+          if (playing && currentParty) startParty(currentParty);
+          else updateDockUI();
+        });
+        window.addEventListener('themechange', drawVisualizer);
+
+        return {
+          isPlayingParty(id) { return playing && currentParty && currentParty.id === id; },
+          toggleParty(p) {
+            if (playing && currentParty && currentParty.id === p.id) pause();
+            else startParty(p);
+          },
+        };
+      })();
+
+      renderFilterPills();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
